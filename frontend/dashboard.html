@@ -9,8 +9,9 @@
 <body>
     <nav id="nav">
         <a href="journey.html" style="font-weight:800;color:#fff">SkyPulse</a>
-        <a href="dashboard.html" class="active">Dashboard (Legacy)</a>
+        <a href="dashboard.html" class="active">Route overview</a>
         <a href="journey.html">Journey Planner</a>
+        <a href="aircraft.html">Aircraft</a>
         <button id="logout-btn">Sign Out</button>
     </nav>
     <main>
@@ -28,7 +29,7 @@
                         <th>Weather</th>
                     </tr>
                 </thead>
-                <tbody id="summary-body"></tbody>
+                <tbody id="summary-body"><tr><td colspan="7" role="status">Loading routes…</td></tr></tbody>
             </table>
         </div>
     </main>

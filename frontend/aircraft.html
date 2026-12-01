@@ -10,11 +10,13 @@
     <nav id="nav">
         <a href="journey.html" style="font-weight:800;color:#fff">SkyPulse</a>
         <a href="journey.html">Journey Planner</a>
+        <a href="dashboard.html">Route overview</a>
+        <a href="aircraft.html" class="active">Aircraft</a>
         <button id="logout-btn">Sign Out</button>
     </nav>
     <main>
         <h1>Aircraft Intelligence</h1>
-        <div id="aircraft-table-container"></div>
+        <div id="aircraft-table-container" role="status">Loading aircraft scenarios…</div>
     </main>
     <script src="auth.js"></script>
     <script src="aircraft.js"></script>

@@ -4,9 +4,10 @@
  * Credentials are supplied by the user for their configured deployment.
  */
 
-const API_BASE = window.location.hostname === 'localhost'
-    ? 'http://localhost:5000'
-    : (window.SKYPULSE_API_BASE || '');
+const API_BASE = window.SKYPULSE_API_BASE || '';
+let localDemo = false;
+const modeReady = fetch(`${API_BASE}/api/status`).then(r => r.ok ? r.json() : {})
+    .then(data => { localDemo = data.mode === 'synthetic'; return data; }).catch(() => ({}));
 
 const DEMO_USER = '';
 const DEMO_PASS = '';
@@ -16,6 +17,7 @@ function getToken() {
 }
 
 function isAuthenticated() {
+    if (localDemo) return true;
     const token = getToken();
     if (!token) return false;
     try {
@@ -104,6 +106,7 @@ function logout() {
 }
 
 async function apiFetch(path, options = {}) {
+    await modeReady;
     const silent = options.silent;
     delete options.silent;
     const headers = {
@@ -133,16 +136,18 @@ async function apiFetch(path, options = {}) {
 }
 
 function requireAuth(onReady) {
-    if (isAuthenticated()) {
+    modeReady.then(() => { if (isAuthenticated()) {
         onReady();
     } else {
         showLoginOverlay();
         window.addEventListener('skypulse-authenticated', () => onReady(), { once: true });
-    }
+    } });
 }
 
 // Non-blocking auth: call callback immediately, login in background
 async function tryBackgroundLogin() {
+    await modeReady;
+    if (localDemo || !DEMO_USER || !DEMO_PASS) return;
     if (isAuthenticated()) return;
     try {
         const controller = new AbortController();
@@ -177,6 +182,11 @@ function requireAuthNonBlocking(onReady) {
 function updateNavAuthState() {
     const btn = document.getElementById('logout-btn');
     if (!btn) return;
+    if (localDemo) {
+        btn.textContent = 'Synthetic demo';
+        btn.disabled = true;
+        return;
+    }
     if (isAuthenticated()) {
         btn.textContent = 'Sign Out';
         btn.onclick = logout;
@@ -187,6 +197,13 @@ function updateNavAuthState() {
 }
 
 // Init
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    await modeReady;
+    if (localDemo) {
+        const notice = document.createElement('aside');
+        notice.className = 'demo-notice';
+        notice.textContent = 'Synthetic demo · Invented flights and scenario inputs. Risk, carbon and journey estimates illustrate the software; no validated forecasts or live travel advice.';
+        document.querySelector('main')?.prepend(notice);
+    }
     updateNavAuthState();
 });

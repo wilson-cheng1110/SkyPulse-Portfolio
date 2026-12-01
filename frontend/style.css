@@ -566,3 +566,21 @@ input:focus, select:focus {
     .transport-option { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
     .flight-header .flight-telemetry { flex-wrap: wrap; }
 }
+
+/* Public demo: consistent readable states and small-screen navigation. */
+.demo-notice { padding: 1rem 1.25rem; margin-bottom: 1.75rem; background: #ecfeff; color: #155e75; border: 1px solid #a5f3fc; border-radius: 10px; font-size: .9rem; line-height: 1.6; }
+.demo-route { padding: 3rem 1.5rem; color: #334155; text-align: center; line-height: 1.7; background: #f0f9ff; min-height: 420px; border-radius: 10px; }
+.demo-route p { margin-top: 1rem; } .route-track { color: #0369a1; margin: 2rem 0; font-size: 1.7rem; }
+.demo-option { padding: 1rem 0; border-bottom: 1px solid #e2e8f0; line-height: 1.6; }
+#detail-title { color: #0f172a !important; } .flight-card:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #0369a1; outline-offset: 3px; }
+nav { flex-wrap: wrap; } nav button:disabled { opacity: 1; color: #155e75; background: #ecfeff; cursor: default; }
+@media(max-width: 600px) { main { padding: 1rem; } nav { padding: .75rem; gap: .25rem; } nav a { padding: .5rem; font-size: .8rem; } .form-row { flex-wrap: wrap; } }
+@media(prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+.scenario-factors { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:1rem; margin-top:1rem; }
+.scenario-factors > div { background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; border-radius:10px; padding:1rem; line-height:1.6; }
+.scenario-factors span, .scenario-factors small { display:block; color:#334155; font-size:.8rem; }
+.scenario-factors strong { display:block; color:#0f172a; font-size:1.05rem; margin:.25rem 0; }
+.scenario-timeline { padding-left:1.5rem; line-height:2.2; color:#334155; }
+.scenario-timeline strong { display:inline-block; min-width:4rem; color:#0f172a; }
+.saved-chip button { color:#0f172a; background:transparent; border:0; font:inherit; cursor:pointer; padding:.25rem; }
+#aircraft-table-container, #summary-table-container { overflow-x:auto; }

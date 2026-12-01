@@ -25,8 +25,8 @@ function renderTable(data) {
     if (!tbody) return;
 
     tbody.innerHTML = data.map(row => `
-        <tr onclick="window.location.href='flight.html?origin=${row.origin}'" title="View flights from ${row.origin}">
-            <td><strong>${_esc(row.route)}</strong><br><small>${row.distance_km} km</small></td>
+        <tr>
+            <td><a href="journey.html?destination=${encodeURIComponent(row.destination)}"><strong>${_esc(row.route)}</strong></a><br><small>${row.distance_km} km</small></td>
             <td><span class="${RISK_BADGE[row.risk_level] || 'badge'}">${_esc(row.risk_level)} ${row.delay_risk_pct}%</span></td>
             <td>${row.disruption !== 'none'
                 ? `<span class="badge badge-red">${_esc(row.disruption_description || row.disruption)}</span>`
@@ -42,6 +42,7 @@ function renderTable(data) {
             </td>
         </tr>
     `).join('');
+    if (!data.length) tbody.innerHTML = '<tr><td colspan="7">No routes available. Load local scenario data and refresh.</td></tr>';
 }
 
 function sortData(field) {
@@ -67,6 +68,7 @@ async function fetchSummary() {
         const luEl = document.getElementById('last-update');
         if (luEl) luEl.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
     } else {
+        if (!summaryData.length) document.getElementById('summary-body').innerHTML = '<tr><td colspan="7" role="alert">Could not load routes. <button onclick="fetchSummary()">Try again</button></td></tr>';
         const luEl = document.getElementById('last-update');
         if (luEl) luEl.textContent = `Update failed: ${new Date().toLocaleTimeString()}`;
     }
@@ -78,6 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const fields = ['route', 'delay_risk_pct', 'disruption', 'aircraft_mech_risk_pct',
                         'demand_label', 'co2_per_seat_kg', ''];
         if (fields[i]) {
+            th.tabIndex = 0;
+            th.setAttribute('role', 'button');
+            th.setAttribute('aria-label', `Sort by ${th.textContent}`);
+            th.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); sortData(fields[i]); } });
             th.style.cursor = 'pointer';
             th.addEventListener('click', () => sortData(fields[i]));
         }

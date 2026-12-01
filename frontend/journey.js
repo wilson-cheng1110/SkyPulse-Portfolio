@@ -104,7 +104,7 @@ function showFlightPicker(flights, dest) {
         const place = isArr ? (f.origin || '') : (f.destination || '');
         const gateInfo = isArr ? (f.baggage ? `Belt ${f.baggage}` : '') : (f.gate ? `Gate ${f.gate}` : (f.predicted_gate ? `Exp. ${f.predicted_gate}` : ''));
         return `
-            <div class="flight-card" onclick="selectFlight('${escHtml(flightId)}', '${escHtml(f.flight_no)}')">
+            <div class="flight-card" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="selectFlight('${escHtml(flightId)}', '${escHtml(f.flight_no)}')">
                 <div class="flight-card-header">
                     <strong style="color:#0f172a;font-size:1.05rem">${escHtml(f.flight_no)}</strong>
                     <span class="flight-card-time">${escHtml(f.time || '')}</span>
@@ -264,9 +264,9 @@ function renderSavedFlights() {
             ${saved.map(f => {
                 const id = f.flight_no.replace(/\s+/g, '');
                 const icon = f.type === 'arrival' ? '&#9992;&#xFE0E; ↓' : '&#9992;&#xFE0E; ↑';
-                return `<div class="saved-chip" onclick="selectFlight('${escHtml(id)}', '${escHtml(f.flight_no)}')">
-                    <span>${icon} ${escHtml(f.flight_no)} (${f.date.slice(5)})</span>
-                    <span class="remove" onclick="event.stopPropagation();removeSavedFlight('${escHtml(f.flight_no)}','${escHtml(f.date)}')">&times;</span>
+                return `<div class="saved-chip">
+                    <button onclick="selectFlight('${escHtml(id)}', '${escHtml(f.flight_no)}')">${icon} ${escHtml(f.flight_no)} (${f.date.slice(5)})</button>
+                    <button class="remove" aria-label="Remove saved ${escHtml(f.flight_no)}" onclick="removeSavedFlight('${escHtml(f.flight_no)}','${escHtml(f.date)}')">&times;</button>
                 </div>`;
             }).join('')}
         </div>
@@ -286,6 +286,11 @@ function saveCurrentFlight() {
 // =========================================================================
 
 function scheduleCurrentNotification() {
+    if (localDemo) {
+        const btn = document.getElementById('notify-btn');
+        if (btn) { btn.textContent = 'Notifications unavailable in demo'; btn.disabled = true; }
+        return;
+    }
     if (!selectedFlightNo || !currentFlightData) return;
     if (!('Notification' in window)) { alert('Notifications not supported in this browser'); return; }
 
@@ -647,6 +652,7 @@ async function onJourneyLocationInput() {
 }
 
 async function renderGroundRouteFromUserLocation(isArrival) {
+    if (localDemo) return;
     if (!journeyMap) return;
     // Clear existing ground route layers but keep flight route
     if (groundRouteLayer) { journeyMap.removeLayer(groundRouteLayer); groundRouteLayer = null; }
@@ -710,6 +716,11 @@ async function renderGroundRouteFromUserLocation(isArrival) {
 // =========================================================================
 
 function initJourneyMap() {
+    if (localDemo || typeof L === 'undefined') {
+        if (localDemo && currentFlightData) { setMapMode(currentMapMode); return; }
+        document.getElementById('journey-map').innerHTML = '<div class="demo-route"><p>Route preview unavailable. Journey timing is shown alongside.</p></div>';
+        return;
+    }
     if (!journeyMap) {
         journeyMap = L.map('journey-map').setView([22.308, 113.918], 5);
         L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
@@ -791,6 +802,15 @@ function setMapMode(mode) {
     currentMapMode = mode;
     document.querySelectorAll('#map-toggle button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
     if (!currentFlightData) return;
+    if (localDemo) {
+        const f = currentFlightData.flight;
+        const arrival = currentFlightData.is_arrival;
+        const other = escHtml(f.dest_city || f.destination || f.origin || 'Other airport');
+        const ground = arrival ? 'Hong Kong International Airport → Central' : 'Central → Hong Kong International Airport';
+        const air = arrival ? `${other} → Hong Kong` : `Hong Kong → ${other}`;
+        document.getElementById('journey-map').innerHTML = `<div class="demo-route"><strong>${mode === 'ground' ? ground : air}</strong><div class="route-track">● ━━━━━━━━━━━ ✈</div><p>${mode === 'ground' ? 'Synthetic ground route · 36 km · 40 min' : 'Illustrative flight connection · no live tracking'}</p><p>Scenario schematic. No map tiles or external routing requests.</p></div>`;
+        return;
+    }
     clearMapLayers();
     if (mode === 'ground') {
         // Re-render ground route from current user location
@@ -885,6 +905,7 @@ function renderAdviceBanner(advice, risk, events, isArrival) {
 }
 
 function renderRiskPanel(riskData) {
+    if (localDemo) { document.getElementById('risk-panel')?.classList.add('hidden'); return; }
     const panel = document.getElementById('risk-panel');
     if (!panel) return;
     if (!riskData) { panel.classList.add('hidden'); return; }
@@ -909,7 +930,7 @@ function renderRiskPanel(riskData) {
         <div><div style="color:#334155;font-weight:600;font-size:0.9rem;margin-bottom:0.5rem">Risk Factors</div><ul style="list-style:none;padding:0;margin:0">${factorsHtml}</ul></div>
     `;
     const ctx = document.getElementById('delay-chart');
-    if (ctx && riskData.delay_probabilities) {
+    if (ctx && riskData.delay_probabilities && typeof Chart !== 'undefined') {
         try { if (delayChart) delayChart.destroy(); } catch {}
         delayChart = null;
         const probs = riskData.delay_probabilities;
@@ -951,6 +972,12 @@ const MINI_BUCKET_COLORS = ['#4ade80', '#60a5fa', '#fbbf24', '#fb923c', '#f87171
 const MINI_HEADLINES = ['Likely Early', 'Likely On Time', 'Minor Delay', 'Significant Delay', 'Severe Delay'];
 
 function renderMiniPrediction(riskData) {
+    if (localDemo && riskData) {
+        const panel = document.getElementById('mini-prediction');
+        panel.classList.remove('hidden');
+        panel.innerHTML = `<h3>Scenario risk: ${riskData.delay_risk_pct}% · ${escHtml(riskData.risk_level)}</h3><p>Heuristic estimate from invented inputs. No trained delay model is loaded.</p><p><a href="flight.html?id=${encodeURIComponent(selectedFlightId || '')}">See scenario details →</a></p>`;
+        return;
+    }
     const el = document.getElementById('mini-prediction');
     if (!el || !riskData) {
         if (el) el.classList.add('hidden');
@@ -994,9 +1021,9 @@ function renderMiniPrediction(riskData) {
         </div>
         <div class="mini-gauge">${values.map((v, i) => `<div class="seg" style="flex:${Math.max(v, 0.02)};background:${MINI_BUCKET_COLORS[i]}"></div>`).join('')}</div>
         <div style="margin-top:0.4rem;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
-            <span class="ai-badge" style="font-size:0.65rem">AI-predicted</span>
+            <span class="ai-badge" style="font-size:0.65rem">${localDemo ? 'Scenario estimate' : 'Heuristic estimate'}</span>
             <span style="color:#475569;font-size:0.7rem">synthetic-data modelling demonstration</span>
-            <a href="flight.html?id=${encodeURIComponent(selectedFlightId || '')}" style="color:#0369a1;font-size:0.7rem;text-decoration:none">See model details \u2192</a>
+            <a href="flight.html?id=${encodeURIComponent(selectedFlightId || '')}" style="color:#0369a1;font-size:0.7rem;text-decoration:none">See scenario details \u2192</a>
         </div>
     `;
 }
@@ -1008,6 +1035,25 @@ function renderMiniPrediction(riskData) {
 async function renderFactorSummary(flightData) {
     const el = document.getElementById('factor-summary');
     if (!el) return;
+    if (localDemo) {
+        const other = flightData.flight.destination || flightData.flight.origin;
+        const [summary, aircraft, carbon, demand] = await Promise.all([
+            apiFetch('/api/summary'), apiFetch('/api/aircraft'),
+            apiFetch(`/api/carbon/HKG-${encodeURIComponent(other)}`),
+            apiFetch(`/api/demand/HKG-${encodeURIComponent(other)}`)]);
+        const row = summary?.find(r => r.destination === other);
+        const ac = aircraft?.A320;
+        const values = [
+            ['Weather input', row?.origin_weather?.temp != null ? `${row.origin_weather.temp}°C · ${row.origin_weather.wind} kt` : 'Unavailable'],
+            ['Scenario risk', `${flightData.delay_risk.delay_risk_pct}% · ${flightData.delay_risk.risk_level}`],
+            ['Demand input', demand ? `${Math.round(demand.load_factor * 100)}% load` : 'Unavailable'],
+            ['Carbon input', carbon ? `${carbon.co2_equivalent_kg} kg CO₂e / seat` : 'Unavailable'],
+            ['Congestion', 'No live observation'],
+            ['Aircraft input', ac ? `${ac.name} · ${ac.avg_seats} seats` : 'Unavailable']];
+        el.innerHTML = '<h3>Scenario inputs and estimates</h3><div class="scenario-factors">' + values.map(([label, value]) => `<div><span>${escHtml(label)}</span><strong>${escHtml(value)}</strong><small>Synthetic demonstration</small></div>`).join('') + '</div>';
+        el.classList.remove('hidden');
+        return;
+    }
 
     const f = flightData.flight || {};
     const risk = flightData.delay_risk || {};
@@ -1031,7 +1077,7 @@ async function renderFactorSummary(flightData) {
         <div style="color:#475569;font-size:0.75rem">Wind: ${windDisplay} kt</div>
     </div>`;
     // Fetch HKO weather in background if no data
-    if (!tempDisplay) {
+    if (!tempDisplay && !localDemo) {
         fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en')
             .then(r => r.json()).then(d => {
                 const hko = (d?.temperature?.data || []).find(s => s.place === 'Hong Kong Observatory') || (d?.temperature?.data || [])[0];
@@ -1183,9 +1229,9 @@ function renderArrivalInfo(flight) {
         <div style="padding:1.25rem;background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.15);border-radius:12px">
             <div style="font-weight:700;color:#1e293b;margin-bottom:0.75rem;font-size:0.95rem">Arrival at HKIA</div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));gap:1rem">
-                <div><div style="color:#475569;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em">Gate</div><div style="font-size:1.15rem;font-weight:800;color:#0f172a">${escHtml(gate || predictedGate || '--')}${!gate && predictedGate ? ' <span class="ai-badge" style="font-size:0.5rem;padding:0.1rem 0.3rem">ML</span>' : ''}</div></div>
-                <div><div style="color:#475569;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em">Baggage</div><div style="font-size:1.15rem;font-weight:800;color:#0f172a">${baggage ? `Belt ${escHtml(baggage)}` : '--'}${hall ? ` <span style="color:#475569;font-size:0.75rem">Hall ${escHtml(hall)}</span>` : ''}</div></div>
-                <div><div style="color:#475569;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em">Baggage Wait</div><div style="font-size:1.15rem;font-weight:800;color:#a16207">${baggageWait ? `~${baggageWait}m` : '--'}${baggageWait ? ' <span class="ai-badge" style="font-size:0.5rem;padding:0.1rem 0.3rem">ML</span>' : ''}</div></div>
+                <div><div style="color:#475569;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em">Gate</div><div style="font-size:1.15rem;font-weight:800;color:#0f172a">${escHtml(gate || predictedGate || 'Not provided')}${!gate && predictedGate ? ' <span class="ai-badge" style="font-size:0.5rem;padding:0.1rem 0.3rem">Estimate</span>' : ''}</div></div>
+                <div><div style="color:#475569;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em">Baggage</div><div style="font-size:1.15rem;font-weight:800;color:#0f172a">${baggage ? `Belt ${escHtml(baggage)}` : 'Not provided'}${hall ? ` <span style="color:#475569;font-size:0.75rem">Hall ${escHtml(hall)}</span>` : ''}</div></div>
+                <div><div style="color:#475569;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em">Baggage Wait</div><div style="font-size:1.15rem;font-weight:800;color:#a16207">${baggageWait ? `~${baggageWait}m` : 'Not modelled'}${baggageWait ? ' <span class="ai-badge" style="font-size:0.5rem;padding:0.1rem 0.3rem">Estimate</span>' : ''}</div></div>
                 <div><div style="color:#475569;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em">Customs</div><div style="font-size:1.15rem;font-weight:800;color:${customsColor}">${customsEst}</div></div>
             </div>
             ${terminal ? `<div style="margin-top:0.5rem;color:#475569;font-size:0.8rem">Terminal: ${escHtml(terminal)}${stand ? ` • Stand: ${escHtml(stand)}` : ''}</div>` : ''}
@@ -1433,6 +1479,11 @@ function computeRouteOptions(userLat, userLon, isArrival) {
 }
 
 async function fetchLiveTransport(isArrival) {
+    if (localDemo) {
+        const options = currentFlightData?.ground_transport?.options || [];
+        document.getElementById('transport-container').innerHTML = '<h3>Illustrative ground transport</h3>' + options.map(o => `<p class="demo-option"><strong>${escHtml(o.name)}</strong> · ${o.duration_min} min · HKD ${o.cost_hkd}<br><small>Scenario estimate. Check current fares and schedules before travelling.</small></p>`).join('');
+        return;
+    }
     const container = document.getElementById('transport-container');
     if (!container) return;
     const dirLabel = isArrival ? 'from HKIA' : 'to HKIA';
@@ -1572,6 +1623,7 @@ function estimateGateWalkTime(gate) {
 }
 
 async function renderTravelTips(flightData) {
+    if (localDemo) return;
     const el = document.getElementById('travel-tips');
     if (!el) return;
 
@@ -1804,6 +1856,8 @@ async function renderTravelTips(flightData) {
 // =========================================================================
 
 async function fetchJourneyHKOWarning() {
+    await modeReady;
+    if (localDemo) return;
     try {
         const resp = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warningInfo&lang=en');
         const data = await resp.json();
@@ -1978,6 +2032,7 @@ async function selectFlight(flightId, flightNo) {
 
     // Map — always start with flight route, ground route added after user enters location
     setTimeout(() => {
+        if (localDemo) { setMapMode('flight'); return; }
         clearMapLayers();
         currentMapMode = 'flight';
         renderFlightRoute(f);
@@ -2019,7 +2074,12 @@ async function selectFlight(flightId, flightNo) {
     if (locLabel) locLabel.textContent = isArr ? 'Going to:' : 'Starting from:';
 
     // Transport — only show after user enters location
-    if (transportEl) {
+    if (localDemo) {
+        await fetchLiveTransport(isArr);
+        setMapMode(currentMapMode);
+        const notify = document.getElementById('notify-btn');
+        if (notify) { notify.textContent = 'Notifications unavailable in demo'; notify.disabled = true; }
+    } else if (transportEl) {
         transportEl.innerHTML = `<div style="color:#475569;font-size:0.9rem;text-align:center;padding:1rem">${isArr ? 'Enter your destination above to see transport options' : 'Enter your starting location above to see transport options'}</div>`;
     }
 
@@ -2038,7 +2098,8 @@ async function selectFlight(flightId, flightNo) {
 // INIT
 // =========================================================================
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    await modeReady;
     const picker = document.getElementById('date-picker');
     if (picker) picker.value = getToday();
 
@@ -2092,7 +2153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // GPS silently on load
-    if (navigator.geolocation) {
+    if (!localDemo && navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
             (pos) => {
                 journeyUserLat = pos.coords.latitude;
@@ -2137,6 +2198,11 @@ document.addEventListener('DOMContentLoaded', () => {
         debugLog(`Auth final: isAuthenticated=${isAuthenticated()}`);
         debugLog('Fetching flights...');
         await fetchFlights();
+        const destination = new URLSearchParams(window.location.search).get('destination');
+        if (destination) {
+            document.getElementById('journey-search').value = destination;
+            await onSearchSubmit();
+        }
         debugLog(`Flights: ${allFlights.length}. dataReady: ${dataReady}`);
         // Periodic refresh
         setInterval(fetchFlights, 60000);

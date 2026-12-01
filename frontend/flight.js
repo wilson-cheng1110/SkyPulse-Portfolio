@@ -265,7 +265,7 @@ function renderPrediction(probs, data, isEstimated) {
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                 ${isEstimated ? 'Estimated' : 'AI-predicted'}
             </span>
-            ${isEstimated ? '' : '<span style="color:#475569;font-size:0.75rem">AUC 0.844 &bull; Brier 0.126 &bull; Weighted F1 &gt;0.72</span>'}
+            <span style="color:#475569;font-size:0.75rem">Evaluation metrics have not been reproduced.</span>
         </div>
     `;
 }
@@ -910,7 +910,43 @@ async function fetchDisruptionForRoute(route) {
 
 // ---- Init ----
 
-document.addEventListener('DOMContentLoaded', () => {
+async function renderDemoDetail() {
+    const main = document.querySelector('main');
+    main.innerHTML = '<p role="status">Loading scenario details…</p>';
+    const id = new URLSearchParams(window.location.search).get('id') || 'SP101';
+    const date = new URLSearchParams(window.location.search).get('date') || new Date().toISOString().slice(0,10);
+    const data = await apiFetch(`/api/journey/flight/${encodeURIComponent(id)}?date=${encodeURIComponent(date)}`);
+    if (!data?.flight) {
+        main.innerHTML = '<h1>Flight scenario unavailable</h1><p role="alert">That sample flight could not be loaded. Check the local server and choose a sample flight.</p><p><a href="journey.html">Return to Journey Planner</a></p>';
+        return;
+    }
+    const flight = data.flight;
+    const other = flight.destination || flight.origin;
+    const [summary, carbon, demand, aircraft] = await Promise.all([
+        apiFetch('/api/summary'), apiFetch(`/api/carbon/HKG-${encodeURIComponent(other)}`),
+        apiFetch(`/api/demand/HKG-${encodeURIComponent(other)}`), apiFetch('/api/aircraft')]);
+    const row = summary?.find(r => r.destination === other);
+    const ac = aircraft?.A320;
+    main.innerHTML = `<aside class="demo-notice">Synthetic demo · Original invented flight scenario. Heuristic estimates are not trained model predictions or travel advice. No validated model accuracy is claimed.</aside>
+        <p><a href="journey.html">← Journey Planner</a> · <a href="dashboard.html">Route overview</a> · <a href="aircraft.html">Aircraft</a></p>
+        <h1 style="margin-top:1.5rem">${escHtml(flight.flight_no)} · ${data.is_arrival ? escHtml(other) + ' → HKG' : 'HKG → ' + escHtml(other)}</h1>
+        <p>${escHtml(flight.status)} · ${escHtml(data.date)} · ${escHtml(flight.time)} HKT · ${escHtml(flight.terminal)}</p>
+        <div class="scenario-factors" style="margin:2rem 0">
+            <div><span>Scenario risk</span><strong>${data.delay_risk.delay_risk_pct}% · ${escHtml(data.delay_risk.risk_level)}</strong><small>Journey heuristic, same as planner</small></div>
+            <div><span>Weather input</span><strong>${row?.origin_weather ? `${row.origin_weather.temp}°C · ${row.origin_weather.wind} kt` : 'Unavailable'}</strong><small>Synthetic HKG conditions</small></div>
+            <div><span>Demand input</span><strong>${demand ? Math.round(demand.load_factor * 100) + '% load' : 'Unavailable'}</strong><small>Invented scenario load</small></div>
+            <div><span>Carbon input</span><strong>${carbon ? carbon.co2_equivalent_kg + ' kg CO₂e / seat' : 'Unavailable'}</strong><small>Invented scenario estimate</small></div>
+            <div><span>Aircraft input</span><strong>${escHtml(ac?.name || 'Unavailable')}</strong><small>${ac ? ac.avg_seats + ' sample seats' : 'No sample aircraft'}</small></div>
+            <div><span>Congestion</span><strong>No live observation</strong><small>Not inferred from sample flights</small></div>
+        </div>
+        <section class="section"><h2>Journey timeline</h2><ol class="scenario-timeline">${data.timeline.map(t => `<li><strong>${escHtml(t.time)}</strong> ${escHtml(t.label)}</li>`).join('')}</ol></section>
+        <section class="section"><h2>Illustrative ground transport</h2>${(data.ground_transport?.options || []).map(o => `<p class="demo-option"><strong>${escHtml(o.name)}</strong> · ${o.duration_min} min · HKD ${o.cost_hkd}<br><small>Scenario estimate; check current fares before travel.</small></p>`).join('') || '<p>No sample transport options available.</p>'}</section>
+        <section class="section"><h2>How this scenario works</h2><p>The existing Journey API computes timing, risk and transport choices from synthetic provider inputs. No trained delay model is loaded. Map tiles, live tracking and browser notifications are disabled in the local demonstration.</p><p><a href="journey.html">Try another scenario</a></p></section>`;
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    await modeReady;
+    if (localDemo) { await renderDemoDetail(); return; }
     setTimeout(() => {
         initFlightMap();
         if (flightMap) flightMap.invalidateSize();

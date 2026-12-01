@@ -11,6 +11,8 @@
     <nav id="nav">
         <a href="journey.html" style="font-weight:800;letter-spacing:-0.02em">SkyPulse</a>
         <a href="journey.html" class="active">Journey Planner</a>
+        <a href="dashboard.html">Route overview</a>
+        <a href="aircraft.html">Aircraft</a>
         <button id="logout-btn">Sign In</button>
     </nav>
     <main>
@@ -29,13 +31,13 @@
             <label for="journey-search" style="color:#64748b;font-size:0.85rem;font-weight:600;display:block;margin-bottom:0.5rem">Search flight or destination</label>
             <div class="search-row">
                 <input type="text" id="journey-search" list="journey-suggestions"
-                       placeholder="e.g. CX 520, Tokyo, NRT..." autocomplete="off">
+                       placeholder="Try SP101, Tokyo or SIN" autocomplete="off">
                 <datalist id="journey-suggestions"></datalist>
             </div>
 
             <div class="form-row" style="margin-top:1rem">
-                <input type="date" id="date-picker">
-                <select id="risk-profile" title="How much buffer time before your flight">
+                <input type="date" id="date-picker" aria-label="Journey date">
+                <select id="risk-profile" aria-label="Timing preference" title="How much buffer time before your flight">
                     <option value="cautious">Extra buffer time</option>
                     <option value="normal" selected>Standard timing</option>
                     <option value="adventurous">Minimal buffer</option>
@@ -45,10 +47,10 @@
             <button id="journey-submit" class="primary-btn" disabled>Loading flight data...</button>
 
             <div id="loading-label" style="text-align:center;margin-top:0.75rem;color:#64748b;font-size:0.8rem">
-                <span class="live-dot" style="margin-right:6px"></span>Connecting to HKIA — first load takes a few seconds
+                <span class="live-dot" style="margin-right:6px"></span>Loading flight scenarios…
             </div>
 
-            <div id="form-error" class="hidden" style="color:#f87171;margin-top:1rem;font-size:0.9rem;text-align:center"></div>
+            <div id="form-error" role="alert" class="hidden" style="color:#b91c1c;margin-top:1rem;font-size:0.9rem;text-align:center"></div>
         </div>
 
         <!-- Step 2: Flight Picker -->
