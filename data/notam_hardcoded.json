@@ -1,0 +1,163 @@
+{
+    "known_closures": [
+        {
+            "id": "UA-FULL-CLOSURE",
+            "description": "Ukraine full airspace closure",
+            "country": "Ukraine",
+            "icao_fir": ["UKBV", "UKDV", "UKLV", "UKOV"],
+            "iata_airports": ["KBP", "IEV", "ODS", "HRK", "DNK", "LWO"],
+            "severity": "full_closure",
+            "severity_weight": 1.0,
+            "effective_since": "2022-02-24",
+            "status": "active",
+            "notes": "Closed since Russian invasion. No civilian flights."
+        },
+        {
+            "id": "IR-RESTRICTED",
+            "description": "Iran airspace — restricted overflights due to regional tensions",
+            "country": "Iran",
+            "icao_fir": ["OIIX"],
+            "iata_airports": ["IKA", "THR", "MHD", "ISF", "SYZ", "TBZ"],
+            "severity": "restricted_area",
+            "severity_weight": 0.5,
+            "effective_since": "2024-04-13",
+            "status": "active",
+            "notes": "EASA conflict zone advisory. Many airlines avoid overflights since April 2024 Iran-Israel tensions. Asia-Europe flights may reroute via Central Asia or southern corridor (+1-3h)."
+        },
+        {
+            "id": "SY-RESTRICTED",
+            "description": "Syria airspace — limited civilian operations",
+            "country": "Syria",
+            "icao_fir": ["OSTT"],
+            "iata_airports": ["DAM", "ALP"],
+            "severity": "restricted_area",
+            "severity_weight": 0.5,
+            "effective_since": "2012-01-01",
+            "status": "active",
+            "notes": "Most airlines avoid. Limited domestic operations."
+        },
+        {
+            "id": "LY-PARTIAL-CLOSURE",
+            "description": "Libya airspace — restricted operations",
+            "country": "Libya",
+            "icao_fir": ["HLLL"],
+            "iata_airports": ["TIP", "BEN", "MJI"],
+            "severity": "restricted_area",
+            "severity_weight": 0.5,
+            "effective_since": "2014-01-01",
+            "status": "active",
+            "notes": "Limited international flights. Domestic operations active."
+        },
+        {
+            "id": "SO-PARTIAL-CLOSURE",
+            "description": "Somalia airspace — restricted",
+            "country": "Somalia",
+            "icao_fir": ["HCSM"],
+            "iata_airports": ["MGQ"],
+            "severity": "restricted_area",
+            "severity_weight": 0.5,
+            "effective_since": "2015-01-01",
+            "status": "active",
+            "notes": "Limited operations. Overflights generally permitted at FL350+."
+        },
+        {
+            "id": "YE-PARTIAL-CLOSURE",
+            "description": "Yemen airspace — partial closure",
+            "country": "Yemen",
+            "icao_fir": ["OYSC"],
+            "iata_airports": ["SAH", "ADE"],
+            "severity": "restricted_area",
+            "severity_weight": 0.5,
+            "effective_since": "2015-03-26",
+            "status": "active",
+            "notes": "Conflict zone. Limited operations at select airports."
+        },
+        {
+            "id": "IQ-RESTRICTED",
+            "description": "Iraq airspace — advisory due to regional instability",
+            "country": "Iraq",
+            "icao_fir": ["ORBB"],
+            "iata_airports": ["BGW", "BSR", "EBL"],
+            "severity": "advisory",
+            "severity_weight": 0.2,
+            "effective_since": "2024-01-01",
+            "status": "active",
+            "notes": "EASA advisory. Overflights generally permitted at high altitude. Some airlines reroute during periods of elevated tension."
+        },
+        {
+            "id": "KW-ADVISORY",
+            "description": "Kuwait airspace — advisory during regional tensions",
+            "country": "Kuwait",
+            "icao_fir": ["OKAC"],
+            "iata_airports": ["KWI"],
+            "severity": "advisory",
+            "severity_weight": 0.2,
+            "effective_since": "2024-04-15",
+            "status": "active",
+            "notes": "EASA advisory. Kuwait airspace remains open. Elevated caution during periods of Iran-Israel tension. Normal commercial operations."
+        },
+        {
+            "id": "MM-ADVISORY",
+            "description": "Myanmar airspace — advisory",
+            "country": "Myanmar",
+            "icao_fir": ["VYYY"],
+            "iata_airports": ["RGN", "MDL"],
+            "severity": "advisory",
+            "severity_weight": 0.2,
+            "effective_since": "2021-02-01",
+            "status": "active",
+            "notes": "Operational but instability. Some airlines reroute."
+        },
+        {
+            "id": "TW-STRAIT-ADVISORY",
+            "description": "Taiwan Strait — military exercise advisory zone",
+            "country": "Taiwan / China",
+            "icao_fir": ["RCAA", "ZGZU"],
+            "iata_airports": ["TPE"],
+            "severity": "advisory",
+            "severity_weight": 0.2,
+            "effective_since": "2024-06-01",
+            "status": "active",
+            "notes": "Periodic PLA military exercises in Taiwan Strait. Airlines may reroute via Philippine FIR. Advisory only — airspace remains open."
+        },
+        {
+            "id": "SCS-MILITARY-EXERCISE",
+            "description": "South China Sea — periodic military exercise zones",
+            "country": "China",
+            "icao_fir": ["ZGZU"],
+            "iata_airports": [],
+            "severity": "advisory",
+            "severity_weight": 0.2,
+            "effective_since": "2025-01-01",
+            "status": "active",
+            "notes": "Seasonal military exercises in South China Sea affect overflights between HKG/CAN/SZX and Southeast Asia. Brief NOTAM-based closures of exercise areas."
+        },
+        {
+            "id": "VHHH-RWY-MAINT-2026",
+            "description": "Hong Kong — runway 07L/25R periodic maintenance",
+            "country": "Hong Kong",
+            "icao_fir": ["VHHH"],
+            "iata_airports": ["HKG"],
+            "severity": "advisory",
+            "severity_weight": 0.2,
+            "effective_since": "2026-01-15",
+            "status": "active",
+            "notes": "Three-runway system maintenance rotation. Single-runway operations 0200-0600 local on maintenance nights. Capacity reduced ~40% during maintenance windows."
+        }
+    ],
+    "mideast_reroute_affected_routes": [
+        "HKG-LHR", "HKG-CDG", "HKG-FRA",
+        "SIN-LHR", "SIN-FRA",
+        "BKK-LHR", "KUL-LHR",
+        "PEK-LHR", "PVG-LHR", "NRT-LHR", "ICN-LHR", "TPE-LHR",
+        "DEL-LHR", "BOM-LHR",
+        "LHR-HKG", "CDG-NRT", "FRA-SIN", "AMS-BKK"
+    ],
+    "mideast_reroute_delay_minutes": 120,
+    "mideast_reroute_notes": "Iran/Iraq EASA conflict zone advisories (since April 2024) cause many Asia-Europe flights to reroute via Central Asia/Caucasus or south via Egypt-Saudi-Oman, adding 1-3 hours",
+    "metadata": {
+        "last_updated": "2026-04-07",
+        "source": "Manual compilation from ICAO NOTAMs, EASA conflict zone list, FAA KICZ, HK CAD advisories",
+        "review_frequency": "Monthly or after major geopolitical event"
+    }
+}

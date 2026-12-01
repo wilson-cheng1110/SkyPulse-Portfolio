@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyPulse — Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav id="nav">
+        <a href="journey.html" style="font-weight:800;color:#fff">SkyPulse</a>
+        <a href="dashboard.html" class="active">Dashboard (Legacy)</a>
+        <a href="journey.html">Journey Planner</a>
+        <button id="logout-btn">Sign Out</button>
+    </nav>
+    <main>
+        <h1>Flight Delay Intelligence <small id="last-update" style="color:#666;font-size:0.6em"></small></h1>
+        <div id="summary-table-container">
+            <table id="summary-table">
+                <thead>
+                    <tr>
+                        <th>Route</th>
+                        <th>Delay Risk</th>
+                        <th>Disruption</th>
+                        <th>Aircraft Risk</th>
+                        <th>Demand</th>
+                        <th>CO2/Seat</th>
+                        <th>Weather</th>
+                    </tr>
+                </thead>
+                <tbody id="summary-body"></tbody>
+            </table>
+        </div>
+    </main>
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

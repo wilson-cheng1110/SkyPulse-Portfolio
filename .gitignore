@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# AWS
+.aws/
+*.pem
+
+# Secrets — NEVER commit
+.env
+.env.*
+credentials.json
+*_secret*
+*.key
+
+# Local development data (replaces DynamoDB/S3 during dev)
+local_data/
+
+# Data files (too large for git)
+data/sample_100k.parquet
+data/*.parquet
+
+# Model artifacts
+models/
+*.pkl
+*.joblib
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temp
+/tmp/
+*.tmp
+*.log
+
+# Editor / AI tooling
+.claude/
+
+# Submission artifacts
+final_submission/
+submission/
+*.zip
+*.docx
+!report/*.docx
+
+# Node
+node_modules/
+package.json
+package-lock.json
+
+# Word temp files
+~$*

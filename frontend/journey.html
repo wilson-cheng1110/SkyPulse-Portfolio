@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyPulse — Journey Planner</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav id="nav">
+        <a href="journey.html" style="font-weight:800;letter-spacing:-0.02em">SkyPulse</a>
+        <a href="journey.html" class="active">Journey Planner</a>
+        <button id="logout-btn">Sign In</button>
+    </nav>
+    <main>
+        <h1>Journey Planner</h1>
+
+        <!-- Saved Flights -->
+        <div id="saved-flights" class="hidden" style="margin-bottom:1.5rem"></div>
+
+        <!-- Step 1: Search Form -->
+        <div id="journey-form" class="section journey-form">
+            <div class="tab-bar" style="margin-bottom:1.5rem">
+                <button class="tab active" data-type="departure">I'm Departing</button>
+                <button class="tab" data-type="arrival">I'm Arriving</button>
+            </div>
+
+            <label for="journey-search" style="color:#64748b;font-size:0.85rem;font-weight:600;display:block;margin-bottom:0.5rem">Search flight or destination</label>
+            <div class="search-row">
+                <input type="text" id="journey-search" list="journey-suggestions"
+                       placeholder="e.g. CX 520, Tokyo, NRT..." autocomplete="off">
+                <datalist id="journey-suggestions"></datalist>
+            </div>
+
+            <div class="form-row" style="margin-top:1rem">
+                <input type="date" id="date-picker">
+                <select id="risk-profile" title="How much buffer time before your flight">
+                    <option value="cautious">Extra buffer time</option>
+                    <option value="normal" selected>Standard timing</option>
+                    <option value="adventurous">Minimal buffer</option>
+                </select>
+            </div>
+
+            <button id="journey-submit" class="primary-btn" disabled>Loading flight data...</button>
+
+            <div id="loading-label" style="text-align:center;margin-top:0.75rem;color:#64748b;font-size:0.8rem">
+                <span class="live-dot" style="margin-right:6px"></span>Connecting to HKIA — first load takes a few seconds
+            </div>
+
+            <div id="form-error" class="hidden" style="color:#f87171;margin-top:1rem;font-size:0.9rem;text-align:center"></div>
+        </div>
+
+        <!-- Step 2: Flight Picker -->
+        <div id="flight-picker" class="hidden section">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+                <h2 id="picker-title" style="margin:0"></h2>
+                <button class="back-link" onclick="showForm()">← Change search</button>
+            </div>
+            <div id="flight-cards" class="flight-cards-grid"></div>
+        </div>
+
+        <!-- Step 3: Journey Detail -->
+        <div id="journey-detail" class="hidden" style="margin-top:2rem">
+            <!-- Back + Save + Notify bar -->
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap">
+                <button class="back-link" onclick="showForm()">← Back</button>
+                <button class="save-btn" id="save-btn" onclick="saveCurrentFlight()">Save Flight</button>
+                <button class="notify-btn" id="notify-btn" onclick="scheduleCurrentNotification()">Notify Me</button>
+            </div>
+
+            <!-- Advice Banner -->
+            <div id="advice-banner" class="hidden"></div>
+
+            <div class="journey-split">
+                <!-- Left panel -->
+                <div class="section" style="margin-bottom: 0;">
+                    <h2 id="detail-title" style="margin-bottom:1rem; font-size:1.4rem; color:#fff"></h2>
+                    <!-- Mini Prediction Gauge -->
+                    <div id="mini-prediction" class="hidden" style="margin-bottom:1.25rem"></div>
+                    <!-- Arrival Info (baggage, gate, customs) -->
+                    <div id="arrival-info" class="hidden" style="margin-bottom:1.25rem"></div>
+                    <!-- Auth prompt (shown if not logged in) -->
+                    <div id="auth-prompt" class="hidden"></div>
+                    <div id="risk-panel" class="hidden"></div>
+                    <!-- AI Factor Cards (5 pillars) -->
+                    <div id="factor-summary" class="hidden" style="margin-bottom:1.25rem"></div>
+                    <div id="timeline-container"></div>
+                    <!-- Location bar (shown in detail for transport routing) -->
+                    <div id="location-bar" class="hidden" style="margin:1.25rem 0">
+                        <div class="location-bar">
+                            <span id="location-label" style="color:#64748b;font-size:0.85rem;font-weight:600">Starting from:</span>
+                            <button class="gps-btn" id="gps-btn" onclick="requestJourneyGPS()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+                                Use GPS
+                            </button>
+                            <input type="text" id="journey-location-input" list="hk-locations-j" placeholder="Type a location..." style="width:200px" onchange="onJourneyLocationInput()">
+                            <datalist id="hk-locations-j">
+                                <option value="Central"><option value="Tsim Sha Tsui"><option value="Mong Kok">
+                                <option value="Wan Chai"><option value="Causeway Bay"><option value="Sha Tin">
+                                <option value="Tung Chung"><option value="Tsuen Wan"><option value="Tuen Mun">
+                                <option value="Kowloon Tong"><option value="Admiralty"><option value="North Point">
+                                <option value="Hung Hom"><option value="Tseung Kwan O"><option value="Yuen Long">
+                            </datalist>
+                            <span id="journey-location-status" style="color:#64748b;font-size:0.8rem"></span>
+                        </div>
+                    </div>
+                    <div id="transport-container" style="margin-top:1.5rem"></div>
+                    <div id="travel-tips" class="hidden" style="margin-top:1.5rem"></div>
+                </div>
+                <!-- Right panel: Map + Alternatives -->
+                <div class="section" style="margin-bottom: 0; padding: 1rem; position: relative;">
+                    <div class="map-toggle" id="map-toggle">
+                        <button class="active" data-mode="ground">Ground Route</button>
+                        <button data-mode="flight">Flight Route</button>
+                    </div>
+                    <div id="journey-map" style="width: 100%; height: 100%; min-height: 500px; border-radius: 12px;"></div>
+                    <div id="map-info-card" class="map-info-card hidden"></div>
+                    <div id="alternatives-panel" class="hidden" style="margin-top:1rem"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="auth.js?v=2"></script>
+    <script src="journey.js?v=2"></script>
+</body>
+</html>

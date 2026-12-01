@@ -1,0 +1,1317 @@
+{
+  "airports": [
+    {
+      "iata": "HKG",
+      "icao": "VHHH",
+      "name": "Hong Kong",
+      "lat": 22.308,
+      "lon": 113.9185,
+      "country": "HK"
+    },
+    {
+      "iata": "CAN",
+      "icao": "ZGGG",
+      "name": "Guangzhou Baiyun",
+      "lat": 23.3924,
+      "lon": 113.2988,
+      "country": "CN"
+    },
+    {
+      "iata": "SZX",
+      "icao": "ZGSZ",
+      "name": "Shenzhen Bao'an",
+      "lat": 22.6393,
+      "lon": 113.8107,
+      "country": "CN"
+    },
+    {
+      "iata": "MFM",
+      "icao": "VMMC",
+      "name": "Macau",
+      "lat": 22.1496,
+      "lon": 113.5919,
+      "country": "MO"
+    },
+    {
+      "iata": "SIN",
+      "icao": "WSSS",
+      "name": "Singapore Changi",
+      "lat": 1.3502,
+      "lon": 103.9944,
+      "country": "SG"
+    },
+    {
+      "iata": "NRT",
+      "icao": "RJAA",
+      "name": "Tokyo Narita",
+      "lat": 35.7647,
+      "lon": 140.3864,
+      "country": "JP"
+    },
+    {
+      "iata": "HND",
+      "icao": "RJTT",
+      "name": "Tokyo Haneda",
+      "lat": 35.5494,
+      "lon": 139.7798,
+      "country": "JP"
+    },
+    {
+      "iata": "ICN",
+      "icao": "RKSI",
+      "name": "Seoul Incheon",
+      "lat": 37.4602,
+      "lon": 126.4407,
+      "country": "KR"
+    },
+    {
+      "iata": "BKK",
+      "icao": "VTBS",
+      "name": "Bangkok Suvarnabhumi",
+      "lat": 13.69,
+      "lon": 100.7501,
+      "country": "TH"
+    },
+    {
+      "iata": "TPE",
+      "icao": "RCTP",
+      "name": "Taipei Taoyuan",
+      "lat": 25.0777,
+      "lon": 121.2325,
+      "country": "TW"
+    },
+    {
+      "iata": "PEK",
+      "icao": "ZBAA",
+      "name": "Beijing Capital",
+      "lat": 40.0799,
+      "lon": 116.6031,
+      "country": "CN"
+    },
+    {
+      "iata": "PVG",
+      "icao": "ZSPD",
+      "name": "Shanghai Pudong",
+      "lat": 31.1434,
+      "lon": 121.8052,
+      "country": "CN"
+    },
+    {
+      "iata": "KUL",
+      "icao": "WMKK",
+      "name": "Kuala Lumpur",
+      "lat": 2.7456,
+      "lon": 101.7099,
+      "country": "MY"
+    },
+    {
+      "iata": "MNL",
+      "icao": "RPLL",
+      "name": "Manila Ninoy Aquino",
+      "lat": 14.5086,
+      "lon": 121.0194,
+      "country": "PH"
+    },
+    {
+      "iata": "CGK",
+      "icao": "WIII",
+      "name": "Jakarta Soekarno-Hatta",
+      "lat": -6.1256,
+      "lon": 106.6559,
+      "country": "ID"
+    },
+    {
+      "iata": "SGN",
+      "icao": "VVTS",
+      "name": "Ho Chi Minh Tan Son Nhat",
+      "lat": 10.8188,
+      "lon": 106.6519,
+      "country": "VN"
+    },
+    {
+      "iata": "DEL",
+      "icao": "VIDP",
+      "name": "Delhi Indira Gandhi",
+      "lat": 28.5562,
+      "lon": 77.1,
+      "country": "IN"
+    },
+    {
+      "iata": "BOM",
+      "icao": "VABB",
+      "name": "Mumbai Chhatrapati Shivaji",
+      "lat": 19.0887,
+      "lon": 72.8679,
+      "country": "IN"
+    },
+    {
+      "iata": "SYD",
+      "icao": "YSSY",
+      "name": "Sydney Kingsford Smith",
+      "lat": -33.9461,
+      "lon": 151.1772,
+      "country": "AU"
+    },
+    {
+      "iata": "MEL",
+      "icao": "YMML",
+      "name": "Melbourne Tullamarine",
+      "lat": -37.6733,
+      "lon": 144.8433,
+      "country": "AU"
+    },
+    {
+      "iata": "LHR",
+      "icao": "EGLL",
+      "name": "London Heathrow",
+      "lat": 51.47,
+      "lon": -0.4543,
+      "country": "GB"
+    },
+    {
+      "iata": "CDG",
+      "icao": "LFPG",
+      "name": "Paris Charles de Gaulle",
+      "lat": 49.0097,
+      "lon": 2.5479,
+      "country": "FR"
+    },
+    {
+      "iata": "FRA",
+      "icao": "EDDF",
+      "name": "Frankfurt",
+      "lat": 50.0379,
+      "lon": 8.5622,
+      "country": "DE"
+    },
+    {
+      "iata": "AMS",
+      "icao": "EHAM",
+      "name": "Amsterdam Schiphol",
+      "lat": 52.3086,
+      "lon": 4.7639,
+      "country": "NL"
+    },
+    {
+      "iata": "IST",
+      "icao": "LTFM",
+      "name": "Istanbul",
+      "lat": 41.2753,
+      "lon": 28.7519,
+      "country": "TR"
+    },
+    {
+      "iata": "JFK",
+      "icao": "KJFK",
+      "name": "New York JFK",
+      "lat": 40.6413,
+      "lon": -73.7781,
+      "country": "US"
+    },
+    {
+      "iata": "LAX",
+      "icao": "KLAX",
+      "name": "Los Angeles",
+      "lat": 33.9425,
+      "lon": -118.4081,
+      "country": "US"
+    },
+    {
+      "iata": "ADL",
+      "icao": "",
+      "name": "Adelaide",
+      "lat": -34.945,
+      "lon": 138.531,
+      "country": "AU"
+    },
+    {
+      "iata": "AKL",
+      "icao": "",
+      "name": "Auckland",
+      "lat": -37.0081,
+      "lon": 174.792,
+      "country": "NZ"
+    },
+    {
+      "iata": "BCN",
+      "icao": "",
+      "name": "Barcelona",
+      "lat": 41.2971,
+      "lon": 2.0785,
+      "country": "ES"
+    },
+    {
+      "iata": "BKI",
+      "icao": "",
+      "name": "Kota Kinabalu",
+      "lat": 5.9372,
+      "lon": 116.051,
+      "country": "MY"
+    },
+    {
+      "iata": "BLR",
+      "icao": "",
+      "name": "Kempegowda",
+      "lat": 13.1979,
+      "lon": 77.7063,
+      "country": "IN"
+    },
+    {
+      "iata": "BNE",
+      "icao": "",
+      "name": "Brisbane",
+      "lat": -27.3842,
+      "lon": 153.117,
+      "country": "AU"
+    },
+    {
+      "iata": "BOS",
+      "icao": "",
+      "name": "General Edward Lawrence Logan",
+      "lat": 42.3643,
+      "lon": -71.0052,
+      "country": "US"
+    },
+    {
+      "iata": "BRU",
+      "icao": "",
+      "name": "Brussels",
+      "lat": 50.9014,
+      "lon": 4.4844,
+      "country": "BE"
+    },
+    {
+      "iata": "CEB",
+      "icao": "",
+      "name": "Mactan Cebu",
+      "lat": 10.3075,
+      "lon": 123.979,
+      "country": "PH"
+    },
+    {
+      "iata": "CGO",
+      "icao": "",
+      "name": "Zhengzhou Xinzheng",
+      "lat": 34.5197,
+      "lon": 113.841,
+      "country": "CN"
+    },
+    {
+      "iata": "CHC",
+      "icao": "",
+      "name": "Christchurch",
+      "lat": -43.4894,
+      "lon": 172.532,
+      "country": "NZ"
+    },
+    {
+      "iata": "CJJ",
+      "icao": "",
+      "name": "Cheongju International Airport/Cheongju Air Base (K-59/G-513)",
+      "lat": 36.717,
+      "lon": 127.4987,
+      "country": "KR"
+    },
+    {
+      "iata": "CJU",
+      "icao": "",
+      "name": "Jeju",
+      "lat": 33.5113,
+      "lon": 126.493,
+      "country": "KR"
+    },
+    {
+      "iata": "CKG",
+      "icao": "",
+      "name": "Chongqing Jiangbei",
+      "lat": 29.7192,
+      "lon": 106.642,
+      "country": "CN"
+    },
+    {
+      "iata": "CMB",
+      "icao": "",
+      "name": "Bandaranaike International Colombo",
+      "lat": 7.1808,
+      "lon": 79.8841,
+      "country": "LK"
+    },
+    {
+      "iata": "CNS",
+      "icao": "",
+      "name": "Cairns",
+      "lat": -16.8858,
+      "lon": 145.755,
+      "country": "AU"
+    },
+    {
+      "iata": "CNX",
+      "icao": "",
+      "name": "Chiang Mai",
+      "lat": 18.7668,
+      "lon": 98.9626,
+      "country": "TH"
+    },
+    {
+      "iata": "CRK",
+      "icao": "",
+      "name": "Diosdado Macapagal",
+      "lat": 15.186,
+      "lon": 120.56,
+      "country": "PH"
+    },
+    {
+      "iata": "CTS",
+      "icao": "",
+      "name": "New Chitose",
+      "lat": 42.7752,
+      "lon": 141.692,
+      "country": "JP"
+    },
+    {
+      "iata": "CXR",
+      "icao": "",
+      "name": "Cam Ranh",
+      "lat": 11.9982,
+      "lon": 109.219,
+      "country": "VN"
+    },
+    {
+      "iata": "CZX",
+      "icao": "",
+      "name": "Changzhou Benniu",
+      "lat": 31.9197,
+      "lon": 119.779,
+      "country": "CN"
+    },
+    {
+      "iata": "DAC",
+      "icao": "",
+      "name": "Hazrat Shahjalal",
+      "lat": 23.8433,
+      "lon": 90.3978,
+      "country": "BD"
+    },
+    {
+      "iata": "DAD",
+      "icao": "",
+      "name": "Da Nang",
+      "lat": 16.0439,
+      "lon": 108.199,
+      "country": "VN"
+    },
+    {
+      "iata": "DAT",
+      "icao": "",
+      "name": "Datong",
+      "lat": 40.0603,
+      "lon": 113.482,
+      "country": "CN"
+    },
+    {
+      "iata": "DFW",
+      "icao": "",
+      "name": "Dallas Fort Worth",
+      "lat": 32.8968,
+      "lon": -97.038,
+      "country": "US"
+    },
+    {
+      "iata": "DPS",
+      "icao": "",
+      "name": "Ngurah Rai (Bali)",
+      "lat": -8.7482,
+      "lon": 115.167,
+      "country": "ID"
+    },
+    {
+      "iata": "DXB",
+      "icao": "",
+      "name": "Dubai",
+      "lat": 25.2528,
+      "lon": 55.3644,
+      "country": "AE"
+    },
+    {
+      "iata": "DYG",
+      "icao": "",
+      "name": "Dayong",
+      "lat": 29.1028,
+      "lon": 110.443,
+      "country": "CN"
+    },
+    {
+      "iata": "ENH",
+      "icao": "",
+      "name": "Enshi",
+      "lat": 30.3203,
+      "lon": 109.485,
+      "country": "CN"
+    },
+    {
+      "iata": "FCO",
+      "icao": "",
+      "name": "Leonardo da Vinci\u2013Fiumicino",
+      "lat": 41.8003,
+      "lon": 12.2389,
+      "country": "IT"
+    },
+    {
+      "iata": "FOC",
+      "icao": "",
+      "name": "Fuzhou Changle",
+      "lat": 25.9351,
+      "lon": 119.663,
+      "country": "CN"
+    },
+    {
+      "iata": "FSZ",
+      "icao": "",
+      "name": "Mt. Fuji Shizuoka",
+      "lat": 34.7961,
+      "lon": 138.1894,
+      "country": "JP"
+    },
+    {
+      "iata": "FUK",
+      "icao": "",
+      "name": "Fukuoka",
+      "lat": 33.5859,
+      "lon": 130.451,
+      "country": "JP"
+    },
+    {
+      "iata": "HAK",
+      "icao": "",
+      "name": "Haikou Meilan",
+      "lat": 19.9349,
+      "lon": 110.459,
+      "country": "CN"
+    },
+    {
+      "iata": "HAN",
+      "icao": "",
+      "name": "Noi Bai",
+      "lat": 21.2212,
+      "lon": 105.807,
+      "country": "VN"
+    },
+    {
+      "iata": "HGH",
+      "icao": "",
+      "name": "Hangzhou Xiaoshan",
+      "lat": 30.2295,
+      "lon": 120.434,
+      "country": "CN"
+    },
+    {
+      "iata": "HIJ",
+      "icao": "",
+      "name": "Hiroshima",
+      "lat": 34.4361,
+      "lon": 132.919,
+      "country": "JP"
+    },
+    {
+      "iata": "HKT",
+      "icao": "",
+      "name": "Phuket",
+      "lat": 8.1132,
+      "lon": 98.3169,
+      "country": "TH"
+    },
+    {
+      "iata": "HLD",
+      "icao": "",
+      "name": "Dongshan",
+      "lat": 49.205,
+      "lon": 119.825,
+      "country": "CN"
+    },
+    {
+      "iata": "HSN",
+      "icao": "",
+      "name": "Zhoushan",
+      "lat": 29.9342,
+      "lon": 122.362,
+      "country": "CN"
+    },
+    {
+      "iata": "HYD",
+      "icao": "",
+      "name": "Rajiv Gandhi",
+      "lat": 17.2313,
+      "lon": 78.4299,
+      "country": "IN"
+    },
+    {
+      "iata": "ISG",
+      "icao": "",
+      "name": "New Ishigaki",
+      "lat": 24.3964,
+      "lon": 124.245,
+      "country": "JP"
+    },
+    {
+      "iata": "JJN",
+      "icao": "",
+      "name": "Quanzhou Jinjiang",
+      "lat": 24.7964,
+      "lon": 118.59,
+      "country": "CN"
+    },
+    {
+      "iata": "JNB",
+      "icao": "",
+      "name": "OR Tambo",
+      "lat": -26.1392,
+      "lon": 28.246,
+      "country": "ZA"
+    },
+    {
+      "iata": "KHH",
+      "icao": "",
+      "name": "Kaohsiung",
+      "lat": 22.5771,
+      "lon": 120.35,
+      "country": "TW"
+    },
+    {
+      "iata": "KHI",
+      "icao": "",
+      "name": "Jinnah",
+      "lat": 24.9065,
+      "lon": 67.1608,
+      "country": "PK"
+    },
+    {
+      "iata": "KIX",
+      "icao": "",
+      "name": "Kansai",
+      "lat": 34.4273,
+      "lon": 135.244,
+      "country": "JP"
+    },
+    {
+      "iata": "KMQ",
+      "icao": "",
+      "name": "Komatsu",
+      "lat": 36.3946,
+      "lon": 136.407,
+      "country": "JP"
+    },
+    {
+      "iata": "KTM",
+      "icao": "",
+      "name": "Tribhuvan",
+      "lat": 27.6966,
+      "lon": 85.3591,
+      "country": "NP"
+    },
+    {
+      "iata": "KWE",
+      "icao": "",
+      "name": "Longdongbao",
+      "lat": 26.5385,
+      "lon": 106.801,
+      "country": "CN"
+    },
+    {
+      "iata": "KWL",
+      "icao": "",
+      "name": "Guilin Liangjiang",
+      "lat": 25.2181,
+      "lon": 110.039,
+      "country": "CN"
+    },
+    {
+      "iata": "LJG",
+      "icao": "",
+      "name": "Lijiang",
+      "lat": 26.68,
+      "lon": 100.246,
+      "country": "CN"
+    },
+    {
+      "iata": "MAA",
+      "icao": "",
+      "name": "Chennai",
+      "lat": 12.99,
+      "lon": 80.1693,
+      "country": "IN"
+    },
+    {
+      "iata": "MAD",
+      "icao": "",
+      "name": "Adolfo Su\u00e1rez Madrid\u2013Barajas",
+      "lat": 40.4719,
+      "lon": -3.5626,
+      "country": "ES"
+    },
+    {
+      "iata": "MAN",
+      "icao": "",
+      "name": "Manchester",
+      "lat": 53.3537,
+      "lon": -2.275,
+      "country": "GB"
+    },
+    {
+      "iata": "MLE",
+      "icao": "",
+      "name": "Mal\u00e9",
+      "lat": 4.1918,
+      "lon": 73.5291,
+      "country": "MV"
+    },
+    {
+      "iata": "MUC",
+      "icao": "",
+      "name": "Munich",
+      "lat": 48.3538,
+      "lon": 11.7861,
+      "country": "DE"
+    },
+    {
+      "iata": "MXP",
+      "icao": "",
+      "name": "Malpensa",
+      "lat": 45.6306,
+      "lon": 8.7281,
+      "country": "IT"
+    },
+    {
+      "iata": "NGB",
+      "icao": "",
+      "name": "Ningbo Lishe",
+      "lat": 29.8267,
+      "lon": 121.462,
+      "country": "CN"
+    },
+    {
+      "iata": "NGO",
+      "icao": "",
+      "name": "Chubu Centrair",
+      "lat": 34.8584,
+      "lon": 136.805,
+      "country": "JP"
+    },
+    {
+      "iata": "NKG",
+      "icao": "",
+      "name": "Nanjing Lukou",
+      "lat": 31.742,
+      "lon": 118.862,
+      "country": "CN"
+    },
+    {
+      "iata": "OKA",
+      "icao": "",
+      "name": "Naha",
+      "lat": 26.1958,
+      "lon": 127.646,
+      "country": "JP"
+    },
+    {
+      "iata": "OOL",
+      "icao": "",
+      "name": "Gold Coast",
+      "lat": -28.1644,
+      "lon": 153.505,
+      "country": "AU"
+    },
+    {
+      "iata": "ORD",
+      "icao": "",
+      "name": "Chicago O'Hare",
+      "lat": 41.9786,
+      "lon": -87.9048,
+      "country": "US"
+    },
+    {
+      "iata": "PEN",
+      "icao": "",
+      "name": "Penang",
+      "lat": 5.2971,
+      "lon": 100.277,
+      "country": "MY"
+    },
+    {
+      "iata": "PER",
+      "icao": "",
+      "name": "Perth",
+      "lat": -31.9403,
+      "lon": 115.967,
+      "country": "AU"
+    },
+    {
+      "iata": "PKX",
+      "icao": "",
+      "name": "Beijing Daxing",
+      "lat": 39.5099,
+      "lon": 116.4109,
+      "country": "CN"
+    },
+    {
+      "iata": "PNH",
+      "icao": "",
+      "name": "Phnom Penh",
+      "lat": 11.5466,
+      "lon": 104.844,
+      "country": "KH"
+    },
+    {
+      "iata": "PQC",
+      "icao": "",
+      "name": "Phu Quoc",
+      "lat": 10.1698,
+      "lon": 103.9931,
+      "country": "VN"
+    },
+    {
+      "iata": "PUS",
+      "icao": "",
+      "name": "Gimhae",
+      "lat": 35.1795,
+      "lon": 128.938,
+      "country": "KR"
+    },
+    {
+      "iata": "RMQ",
+      "icao": "",
+      "name": "Taichung Ching Chuang Kang",
+      "lat": 24.2647,
+      "lon": 120.621,
+      "country": "TW"
+    },
+    {
+      "iata": "RUH",
+      "icao": "",
+      "name": "King Khaled",
+      "lat": 24.9576,
+      "lon": 46.6988,
+      "country": "SA"
+    },
+    {
+      "iata": "SDJ",
+      "icao": "",
+      "name": "Sendai",
+      "lat": 38.1397,
+      "lon": 140.917,
+      "country": "JP"
+    },
+    {
+      "iata": "SEA",
+      "icao": "",
+      "name": "Seattle Tacoma",
+      "lat": 47.449,
+      "lon": -122.309,
+      "country": "US"
+    },
+    {
+      "iata": "SFO",
+      "icao": "",
+      "name": "San Francisco",
+      "lat": 37.619,
+      "lon": -122.375,
+      "country": "US"
+    },
+    {
+      "iata": "SHA",
+      "icao": "",
+      "name": "Shanghai Hongqiao",
+      "lat": 31.1979,
+      "lon": 121.336,
+      "country": "CN"
+    },
+    {
+      "iata": "SHM",
+      "icao": "",
+      "name": "Nanki Shirahama",
+      "lat": 33.6622,
+      "lon": 135.364,
+      "country": "JP"
+    },
+    {
+      "iata": "SPN",
+      "icao": "",
+      "name": "Saipan",
+      "lat": 15.119,
+      "lon": 145.729,
+      "country": "MP"
+    },
+    {
+      "iata": "SUB",
+      "icao": "",
+      "name": "Juanda",
+      "lat": -7.3798,
+      "lon": 112.787,
+      "country": "ID"
+    },
+    {
+      "iata": "SYX",
+      "icao": "",
+      "name": "Sanya Phoenix",
+      "lat": 18.3029,
+      "lon": 109.412,
+      "country": "CN"
+    },
+    {
+      "iata": "SZB",
+      "icao": "",
+      "name": "Sultan Abdul Aziz Shah",
+      "lat": 3.1306,
+      "lon": 101.549,
+      "country": "MY"
+    },
+    {
+      "iata": "TAE",
+      "icao": "",
+      "name": "Daegu",
+      "lat": 35.8969,
+      "lon": 128.6553,
+      "country": "KR"
+    },
+    {
+      "iata": "TAK",
+      "icao": "",
+      "name": "Takamatsu",
+      "lat": 34.2142,
+      "lon": 134.016,
+      "country": "JP"
+    },
+    {
+      "iata": "TAO",
+      "icao": "",
+      "name": "Liuting",
+      "lat": 36.2661,
+      "lon": 120.374,
+      "country": "CN"
+    },
+    {
+      "iata": "TFU",
+      "icao": "",
+      "name": "Chengdu Tianfu",
+      "lat": 30.3195,
+      "lon": 104.4412,
+      "country": "CN"
+    },
+    {
+      "iata": "TWU",
+      "icao": "",
+      "name": "Tawau",
+      "lat": 4.3202,
+      "lon": 118.128,
+      "country": "MY"
+    },
+    {
+      "iata": "TXN",
+      "icao": "",
+      "name": "Tunxi",
+      "lat": 29.7333,
+      "lon": 118.256,
+      "country": "CN"
+    },
+    {
+      "iata": "URC",
+      "icao": "",
+      "name": "\u00dcr\u00fcmqi Diwopu",
+      "lat": 43.9071,
+      "lon": 87.4742,
+      "country": "CN"
+    },
+    {
+      "iata": "VTE",
+      "icao": "",
+      "name": "Wattay",
+      "lat": 17.9883,
+      "lon": 102.563,
+      "country": "LA"
+    },
+    {
+      "iata": "WNZ",
+      "icao": "",
+      "name": "Wenzhou Longwan",
+      "lat": 27.9122,
+      "lon": 120.852,
+      "country": "CN"
+    },
+    {
+      "iata": "WUH",
+      "icao": "",
+      "name": "Wuhan Tianhe",
+      "lat": 30.7838,
+      "lon": 114.208,
+      "country": "CN"
+    },
+    {
+      "iata": "XIY",
+      "icao": "",
+      "name": "Xi'an Xianyang",
+      "lat": 34.4471,
+      "lon": 108.752,
+      "country": "CN"
+    },
+    {
+      "iata": "XMN",
+      "icao": "",
+      "name": "Xiamen Gaoqi",
+      "lat": 24.544,
+      "lon": 118.128,
+      "country": "CN"
+    },
+    {
+      "iata": "XNN",
+      "icao": "",
+      "name": "Xining Caojiabu",
+      "lat": 36.5275,
+      "lon": 102.043,
+      "country": "CN"
+    },
+    {
+      "iata": "XUZ",
+      "icao": "",
+      "name": "Xuzhou Guanyin",
+      "lat": 34.0591,
+      "lon": 117.5553,
+      "country": "CN"
+    },
+    {
+      "iata": "YIH",
+      "icao": "",
+      "name": "Yichang Sanxia",
+      "lat": 30.5566,
+      "lon": 111.48,
+      "country": "CN"
+    },
+    {
+      "iata": "YIW",
+      "icao": "",
+      "name": "Yiwu",
+      "lat": 29.3447,
+      "lon": 120.032,
+      "country": "CN"
+    },
+    {
+      "iata": "YVR",
+      "icao": "",
+      "name": "Vancouver",
+      "lat": 49.1939,
+      "lon": -123.184,
+      "country": "CA"
+    },
+    {
+      "iata": "YYZ",
+      "icao": "",
+      "name": "Lester B. Pearson",
+      "lat": 43.6772,
+      "lon": -79.6306,
+      "country": "CA"
+    },
+    {
+      "iata": "ZRH",
+      "icao": "",
+      "name": "Z\u00fcrich",
+      "lat": 47.4647,
+      "lon": 8.5492,
+      "country": "CH"
+    },
+    {
+      "iata": "ADD",
+      "icao": "HAAB",
+      "name": "Addis Ababa Bole",
+      "lat": 8.9779,
+      "lon": 38.7993,
+      "country": "ET"
+    },
+    {
+      "iata": "ILO",
+      "icao": "RPVI",
+      "name": "Iloilo",
+      "lat": 10.833,
+      "lon": 122.4934,
+      "country": "PH"
+    },
+    {
+      "iata": "PKZ",
+      "icao": "VLPS",
+      "name": "Pakse",
+      "lat": 15.1321,
+      "lon": 105.781,
+      "country": "LA"
+    },
+    {
+      "iata": "KTI",
+      "icao": "VDKT",
+      "name": "Kratie",
+      "lat": 12.488,
+      "lon": 106.055,
+      "country": "KH"
+    },
+    {
+      "iata": "TYN",
+      "icao": "ZBYN",
+      "name": "Taiyuan",
+      "lat": 37.7469,
+      "lon": 112.628,
+      "country": "CN"
+    },
+    {
+      "iata": "CSX",
+      "icao": "ZGHA",
+      "name": "Changcha",
+      "lat": 28.1892,
+      "lon": 113.22,
+      "country": "CN"
+    },
+    {
+      "iata": "KMG",
+      "icao": "ZPPP",
+      "name": "Kunming",
+      "lat": 25.1019,
+      "lon": 102.9292,
+      "country": "CN"
+    },
+    {
+      "iata": "DVO",
+      "icao": "RPMD",
+      "name": "Davao",
+      "lat": 7.1255,
+      "lon": 125.646,
+      "country": "PH"
+    },
+    {
+      "iata": "WUX",
+      "icao": "ZSWX",
+      "name": "Wuxi",
+      "lat": 31.4944,
+      "lon": 120.429,
+      "country": "CN"
+    },
+    {
+      "iata": "POM",
+      "icao": "AYPY",
+      "name": "Port Moresby",
+      "lat": -9.4434,
+      "lon": 147.22,
+      "country": "PG"
+    },
+    {
+      "iata": "DMK",
+      "icao": "VTBD",
+      "name": "Bangkok",
+      "lat": 13.9126,
+      "lon": 100.607,
+      "country": "TH"
+    },
+    {
+      "iata": "USM",
+      "icao": "VTSM",
+      "name": "Ko Samui",
+      "lat": 9.5478,
+      "lon": 100.062,
+      "country": "TH"
+    },
+    {
+      "iata": "BWN",
+      "icao": "WBSB",
+      "name": "Bandar Seri Begawan",
+      "lat": 4.9442,
+      "lon": 114.928,
+      "country": "BN"
+    },
+    {
+      "iata": "TSN",
+      "icao": "ZBTJ",
+      "name": "Tianjin",
+      "lat": 39.1244,
+      "lon": 117.346,
+      "country": "CN"
+    },
+    {
+      "iata": "HFE",
+      "icao": "ZSOF",
+      "name": "Hefei",
+      "lat": 31.78,
+      "lon": 117.298,
+      "country": "CN"
+    },
+    {
+      "iata": "DOH",
+      "icao": "OTHH",
+      "name": "Doha",
+      "lat": 25.2731,
+      "lon": 51.6081,
+      "country": "QA"
+    },
+    {
+      "iata": "UBN",
+      "icao": "ZMCK",
+      "name": "Ulaanbaatar",
+      "lat": 47.8431,
+      "lon": 106.7668,
+      "country": "MN"
+    },
+    {
+      "iata": "HEL",
+      "icao": "EFHK",
+      "name": "Helsinki",
+      "lat": 60.3172,
+      "lon": 24.9633,
+      "country": "FI"
+    }
+  ],
+  "monitored_routes": [
+    "AMS-BKK",
+    "BKK-ICN",
+    "BKK-NRT",
+    "BOM-SIN",
+    "CDG-NRT",
+    "CGK-SIN",
+    "DEL-SIN",
+    "FRA-SIN",
+    "HKG-ADL",
+    "HKG-AKL",
+    "HKG-AMS",
+    "HKG-BCN",
+    "HKG-BKI",
+    "HKG-BKK",
+    "HKG-BLR",
+    "HKG-BNE",
+    "HKG-BOM",
+    "HKG-BOS",
+    "HKG-BRU",
+    "HKG-CAN",
+    "HKG-CDG",
+    "HKG-CEB",
+    "HKG-CGK",
+    "HKG-CGO",
+    "HKG-CHC",
+    "HKG-CJJ",
+    "HKG-CJU",
+    "HKG-CKG",
+    "HKG-CMB",
+    "HKG-CNS",
+    "HKG-CNX",
+    "HKG-CRK",
+    "HKG-CTS",
+    "HKG-CXR",
+    "HKG-CZX",
+    "HKG-DAC",
+    "HKG-DAD",
+    "HKG-DAT",
+    "HKG-DEL",
+    "HKG-DFW",
+    "HKG-DPS",
+    "HKG-DXB",
+    "HKG-DYG",
+    "HKG-ENH",
+    "HKG-FCO",
+    "HKG-FOC",
+    "HKG-FRA",
+    "HKG-FSZ",
+    "HKG-FUK",
+    "HKG-HAK",
+    "HKG-HAN",
+    "HKG-HGH",
+    "HKG-HIJ",
+    "HKG-HKT",
+    "HKG-HLD",
+    "HKG-HND",
+    "HKG-HSN",
+    "HKG-HYD",
+    "HKG-ICN",
+    "HKG-ISG",
+    "HKG-IST",
+    "HKG-JFK",
+    "HKG-JJN",
+    "HKG-JNB",
+    "HKG-KHH",
+    "HKG-KHI",
+    "HKG-KIX",
+    "HKG-KMQ",
+    "HKG-KTM",
+    "HKG-KUL",
+    "HKG-KWE",
+    "HKG-KWL",
+    "HKG-LAX",
+    "HKG-LHR",
+    "HKG-LJG",
+    "HKG-MAA",
+    "HKG-MAD",
+    "HKG-MAN",
+    "HKG-MEL",
+    "HKG-MFM",
+    "HKG-MLE",
+    "HKG-MNL",
+    "HKG-MUC",
+    "HKG-MXP",
+    "HKG-NGB",
+    "HKG-NGO",
+    "HKG-NKG",
+    "HKG-NRT",
+    "HKG-OKA",
+    "HKG-OOL",
+    "HKG-ORD",
+    "HKG-PEK",
+    "HKG-PEN",
+    "HKG-PER",
+    "HKG-PKX",
+    "HKG-PNH",
+    "HKG-PQC",
+    "HKG-PUS",
+    "HKG-PVG",
+    "HKG-RMQ",
+    "HKG-RUH",
+    "HKG-SDJ",
+    "HKG-SEA",
+    "HKG-SFO",
+    "HKG-SGN",
+    "HKG-SHA",
+    "HKG-SHM",
+    "HKG-SIN",
+    "HKG-SPN",
+    "HKG-SUB",
+    "HKG-SYD",
+    "HKG-SYX",
+    "HKG-SZB",
+    "HKG-SZX",
+    "HKG-TAE",
+    "HKG-TAK",
+    "HKG-TAO",
+    "HKG-TFU",
+    "HKG-TPE",
+    "HKG-TWU",
+    "HKG-TXN",
+    "HKG-URC",
+    "HKG-VTE",
+    "HKG-WNZ",
+    "HKG-WUH",
+    "HKG-XIY",
+    "HKG-XMN",
+    "HKG-XNN",
+    "HKG-XUZ",
+    "HKG-YIH",
+    "HKG-YIW",
+    "HKG-YVR",
+    "HKG-YYZ",
+    "HKG-ZRH",
+    "ICN-HKG",
+    "ICN-NRT",
+    "ICN-SIN",
+    "KUL-SIN",
+    "LHR-HKG",
+    "NRT-JFK",
+    "NRT-LAX",
+    "PEK-LAX",
+    "PEK-PVG",
+    "SIN-BKK",
+    "SIN-CGK",
+    "SIN-DEL",
+    "SIN-HKG",
+    "SIN-KUL",
+    "SIN-LHR",
+    "SIN-NRT",
+    "SIN-SYD"
+  ]
+}

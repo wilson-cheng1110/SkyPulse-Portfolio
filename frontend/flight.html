@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyPulse — Prediction</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9/dist/leaflet.js"></script>
+</head>
+<body>
+    <nav id="nav">
+        <a href="journey.html" style="font-weight:800;letter-spacing:-0.02em">SkyPulse</a>
+        <a href="journey.html">Journey Planner</a>
+        <button id="logout-btn">Sign In</button>
+    </nav>
+
+    <main>
+        <!-- Flight Header -->
+        <div class="flight-header" id="flight-header">
+            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+                <a href="journey.html" class="back-btn">&larr; Back to Journey</a>
+                <span class="flight-id" id="flight-id">Loading...</span>
+                <span class="flight-route" id="flight-route"></span>
+            </div>
+            <div class="flight-telemetry" id="flight-telemetry"></div>
+        </div>
+
+        <!-- HKO Warning (if active) -->
+        <div id="hko-warning" class="hidden" style="margin-bottom:1.5rem"></div>
+
+        <!-- Prediction Hero: 60/40 split -->
+        <div class="prediction-hero" id="prediction-hero">
+            <!-- Left: Prediction Display -->
+            <div class="prediction-display" id="prediction-display">
+                <div id="prediction-loading" style="color:#64748b">Analyzing flight data...</div>
+            </div>
+
+            <!-- Right: Dual-Route Map -->
+            <div class="prediction-map">
+                <div id="flight-map" style="width:100%;height:100%;min-height:400px;border-radius:16px"></div>
+                <div class="map-info hidden" id="map-info"></div>
+            </div>
+        </div>
+
+        <!-- Location Selector -->
+        <div class="location-bar" id="location-bar" style="margin-bottom:1.5rem">
+            <span style="color:#94a3b8;font-size:0.85rem;font-weight:600">Starting from:</span>
+            <button class="gps-btn" id="gps-btn" onclick="requestGPS()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+                Use GPS
+            </button>
+            <input type="text" id="location-input" list="hk-locations" placeholder="Type a location in Hong Kong..." style="width:260px" onchange="onLocationInput()">
+            <datalist id="hk-locations">
+                <option value="Central" data-lat="22.283" data-lon="114.175">
+                <option value="Tsim Sha Tsui" data-lat="22.298" data-lon="114.172">
+                <option value="Mong Kok" data-lat="22.319" data-lon="114.169">
+                <option value="Wan Chai" data-lat="22.279" data-lon="114.175">
+                <option value="Causeway Bay" data-lat="22.280" data-lon="114.183">
+                <option value="Sha Tin" data-lat="22.382" data-lon="114.188">
+                <option value="Tung Chung" data-lat="22.289" data-lon="113.942">
+                <option value="Tsuen Wan" data-lat="22.372" data-lon="114.119">
+                <option value="Tuen Mun" data-lat="22.391" data-lon="113.977">
+                <option value="Kowloon Tong" data-lat="22.337" data-lon="114.176">
+                <option value="Admiralty" data-lat="22.279" data-lon="114.165">
+                <option value="North Point" data-lat="22.291" data-lon="114.200">
+                <option value="Hung Hom" data-lat="22.303" data-lon="114.182">
+                <option value="Tseung Kwan O" data-lat="22.316" data-lon="114.257">
+                <option value="Yuen Long" data-lat="22.445" data-lon="114.035">
+            </datalist>
+            <span id="location-status" style="color:#64748b;font-size:0.8rem"></span>
+        </div>
+
+        <!-- Contributing Factors Grid -->
+        <div class="factor-grid" id="factor-grid">
+            <!-- Arrival Info (shown for arrival flights, spans full width) -->
+            <div class="factor-card" id="fc-arrival" style="display:none;grid-column:1/-1"></div>
+            <div class="factor-card" id="fc-weather">
+                <div class="stat-label">Weather</div>
+                <div class="stat-number" style="color:#94a3b8;font-size:0.9rem">Checking...</div>
+            </div>
+            <div class="factor-card" id="fc-congestion">
+                <div class="stat-label">Airport Traffic</div>
+                <div class="stat-number" style="color:#94a3b8;font-size:0.9rem">Checking...</div>
+            </div>
+            <div class="factor-card" id="fc-disruption">
+                <div class="stat-label">Airspace Disruptions</div>
+                <div class="stat-number" style="color:#94a3b8;font-size:0.9rem">Checking...</div>
+            </div>
+            <div class="factor-card" id="fc-aircraft">
+                <div class="stat-label">Aircraft</div>
+                <div class="stat-number" style="color:#94a3b8;font-size:0.9rem">Checking...</div>
+            </div>
+            <div class="factor-card" id="fc-demand">
+                <div class="stat-label">Seat Demand</div>
+                <div class="stat-number" style="color:#94a3b8;font-size:0.9rem">Checking...</div>
+            </div>
+            <div class="factor-card" id="fc-carbon">
+                <div class="stat-label">Carbon Footprint</div>
+                <div class="stat-number" style="color:#94a3b8;font-size:0.9rem">Checking...</div>
+            </div>
+        </div>
+
+        <!-- Model Details (collapsible) -->
+        <div class="model-panel" id="model-panel">
+            <div class="model-panel-toggle" onclick="toggleModelPanel()">
+                <span>How this prediction works</span>
+                <span class="chevron">&#9660;</span>
+            </div>
+            <div class="model-panel-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:1.5rem">
+                    <div>
+                        <div class="stat-label" style="margin-bottom:0.75rem">Model</div>
+                        <p style="color:#cbd5e1;font-size:0.9rem;line-height:1.6">
+                            Gradient-boosted tree modelling demonstration using <strong>synthetic samples</strong>
+                            for exploring flight-delay prediction workflows.
+                        </p>
+                        <p style="color:#94a3b8;font-size:0.85rem;margin-top:0.5rem">
+                            Train and evaluate a model in your own configured environment.
+                            This source edition does not include reproduced evaluation results.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="stat-label" style="margin-bottom:0.75rem">Evaluation metrics — not reproduced</div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem">
+                            <div>
+                                <div style="font-size:1.4rem;font-weight:800;color:#4ade80">—</div>
+                                <div style="font-size:0.7rem;color:#64748b;text-transform:uppercase;letter-spacing:0.05em">AUC-ROC</div>
+                            </div>
+                            <div>
+                                <div style="font-size:1.4rem;font-weight:800;color:#4ade80">—</div>
+                                <div style="font-size:0.7rem;color:#64748b;text-transform:uppercase;letter-spacing:0.05em">Brier Score</div>
+                            </div>
+                            <div>
+                                <div style="font-size:1.4rem;font-weight:800;color:#4ade80">—</div>
+                                <div style="font-size:0.7rem;color:#64748b;text-transform:uppercase;letter-spacing:0.05em">Weighted F1</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="stat-label" style="margin-bottom:0.75rem">20 Training Features (PySpark Feature Engineering)</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+                        <span class="ai-badge">Hour of day</span>
+                        <span class="ai-badge">Day of week</span>
+                        <span class="ai-badge">Month</span>
+                        <span class="ai-badge">Holiday period</span>
+                        <span class="ai-badge">Airline</span>
+                        <span class="ai-badge">Origin airport</span>
+                        <span class="ai-badge">Destination airport</span>
+                        <span class="ai-badge">Route delay history</span>
+                        <span class="ai-badge">Route early history</span>
+                        <span class="ai-badge">Airline delay rate</span>
+                        <span class="ai-badge">Airline early rate</span>
+                        <span class="ai-badge">Airport congestion</span>
+                        <span class="ai-badge">Aircraft utilization</span>
+                        <span class="ai-badge">Mechanical delay rate</span>
+                        <span class="ai-badge">Aircraft age</span>
+                        <span class="ai-badge">Wind speed</span>
+                        <span class="ai-badge">Visibility</span>
+                        <span class="ai-badge">Precipitation</span>
+                        <span class="ai-badge">Temperature</span>
+                        <span class="ai-badge">Destination weather</span>
+                    </div>
+                </div>
+                <div style="margin-top:1.5rem">
+                    <div class="stat-label" style="margin-bottom:0.75rem">5 Outcome Buckets</div>
+                    <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                        <span style="color:#4ade80;font-weight:600;font-size:0.85rem">-1: Early (&gt;10min)</span>
+                        <span style="color:#60a5fa;font-weight:600;font-size:0.85rem">0: On Time</span>
+                        <span style="color:#fbbf24;font-weight:600;font-size:0.85rem">1: Minor (15-60min)</span>
+                        <span style="color:#fb923c;font-weight:600;font-size:0.85rem">2: Significant (1-3h)</span>
+                        <span style="color:#f87171;font-weight:600;font-size:0.85rem">3: Severe (3h+)</span>
+                    </div>
+                </div>
+                <div style="margin-top:1.5rem">
+                    <div class="stat-label" style="margin-bottom:0.5rem">Pipeline</div>
+                    <p style="color:#94a3b8;font-size:0.85rem;line-height:1.6">
+                        PySpark 3.5 on AWS EMR &rarr; 7 Spark jobs (feature engineering, model training, historical stats,
+                        disruption scoring, aircraft intelligence, demand forecast, carbon footprint) &rarr; Model artifacts to S3 &rarr;
+                        Lambda live scorer (30s cycle) &rarr; DynamoDB &rarr; API Gateway &rarr; This page.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="auth.js"></script>
+    <script src="flight.js"></script>
+</body>
+</html>

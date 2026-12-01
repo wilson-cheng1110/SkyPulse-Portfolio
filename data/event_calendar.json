@@ -1,0 +1,260 @@
+{
+    "events": [
+        {
+            "name": "Chinese New Year 2025",
+            "start": "2025-01-29",
+            "end": "2025-02-12",
+            "location": "Asia-Pacific",
+            "iata_codes": ["PEK", "PVG", "HKG", "SIN", "TPE", "ICN", "CAN", "SZX", "MFM"],
+            "impact": "high"
+        },
+        {
+            "name": "Chinese New Year 2026",
+            "start": "2026-02-17",
+            "end": "2026-03-03",
+            "location": "Asia-Pacific",
+            "iata_codes": ["PEK", "PVG", "HKG", "SIN", "TPE", "ICN", "CAN", "SZX", "MFM"],
+            "impact": "high"
+        },
+        {
+            "name": "Golden Week (China) 2025",
+            "start": "2025-10-01",
+            "end": "2025-10-07",
+            "location": "China",
+            "iata_codes": ["PEK", "PVG", "HKG", "CAN", "SZX"],
+            "impact": "high"
+        },
+        {
+            "name": "Golden Week (China) 2026",
+            "start": "2026-10-01",
+            "end": "2026-10-07",
+            "location": "China",
+            "iata_codes": ["PEK", "PVG", "HKG", "CAN", "SZX"],
+            "impact": "high"
+        },
+        {
+            "name": "Golden Week (Japan) 2025",
+            "start": "2025-04-29",
+            "end": "2025-05-05",
+            "location": "Japan",
+            "iata_codes": ["NRT", "HND"],
+            "impact": "high"
+        },
+        {
+            "name": "Golden Week (Japan) 2026",
+            "start": "2026-04-29",
+            "end": "2026-05-05",
+            "location": "Japan",
+            "iata_codes": ["NRT", "HND"],
+            "impact": "high"
+        },
+        {
+            "name": "Songkran (Thai New Year) 2025",
+            "start": "2025-04-13",
+            "end": "2025-04-15",
+            "location": "Thailand",
+            "iata_codes": ["BKK"],
+            "impact": "high"
+        },
+        {
+            "name": "Songkran (Thai New Year) 2026",
+            "start": "2026-04-13",
+            "end": "2026-04-15",
+            "location": "Thailand",
+            "iata_codes": ["BKK"],
+            "impact": "high"
+        },
+        {
+            "name": "Chuseok (Korean Thanksgiving) 2025",
+            "start": "2025-10-05",
+            "end": "2025-10-07",
+            "location": "South Korea",
+            "iata_codes": ["ICN"],
+            "impact": "high"
+        },
+        {
+            "name": "Chuseok (Korean Thanksgiving) 2026",
+            "start": "2026-09-24",
+            "end": "2026-09-26",
+            "location": "South Korea",
+            "iata_codes": ["ICN"],
+            "impact": "high"
+        },
+        {
+            "name": "Obon Festival 2025",
+            "start": "2025-08-13",
+            "end": "2025-08-16",
+            "location": "Japan",
+            "iata_codes": ["NRT", "HND"],
+            "impact": "high"
+        },
+        {
+            "name": "Obon Festival 2026",
+            "start": "2026-08-13",
+            "end": "2026-08-16",
+            "location": "Japan",
+            "iata_codes": ["NRT", "HND"],
+            "impact": "high"
+        },
+        {
+            "name": "Tet (Vietnamese New Year) 2025",
+            "start": "2025-01-29",
+            "end": "2025-02-04",
+            "location": "Vietnam",
+            "iata_codes": ["SGN"],
+            "impact": "high"
+        },
+        {
+            "name": "Tet (Vietnamese New Year) 2026",
+            "start": "2026-02-17",
+            "end": "2026-02-23",
+            "location": "Vietnam",
+            "iata_codes": ["SGN"],
+            "impact": "high"
+        },
+        {
+            "name": "Diwali 2025",
+            "start": "2025-10-20",
+            "end": "2025-10-24",
+            "location": "India",
+            "iata_codes": ["DEL", "BOM"],
+            "impact": "high"
+        },
+        {
+            "name": "Diwali 2026",
+            "start": "2026-10-29",
+            "end": "2026-11-02",
+            "location": "India",
+            "iata_codes": ["DEL", "BOM"],
+            "impact": "high"
+        },
+        {
+            "name": "Hari Raya Aidilfitri 2025",
+            "start": "2025-03-30",
+            "end": "2025-04-01",
+            "location": "Southeast Asia",
+            "iata_codes": ["KUL", "SIN", "CGK"],
+            "impact": "high"
+        },
+        {
+            "name": "Hari Raya Aidilfitri 2026",
+            "start": "2026-03-20",
+            "end": "2026-03-22",
+            "location": "Southeast Asia",
+            "iata_codes": ["KUL", "SIN", "CGK"],
+            "impact": "high"
+        },
+        {
+            "name": "Dragon Boat Festival 2025",
+            "start": "2025-05-31",
+            "end": "2025-06-02",
+            "location": "China / Hong Kong",
+            "iata_codes": ["HKG", "PEK", "PVG", "CAN", "SZX"],
+            "impact": "medium"
+        },
+        {
+            "name": "Dragon Boat Festival 2026",
+            "start": "2026-06-19",
+            "end": "2026-06-21",
+            "location": "China / Hong Kong",
+            "iata_codes": ["HKG", "PEK", "PVG", "CAN", "SZX"],
+            "impact": "medium"
+        },
+        {
+            "name": "Mid-Autumn Festival 2025",
+            "start": "2025-10-06",
+            "end": "2025-10-08",
+            "location": "Asia-Pacific",
+            "iata_codes": ["HKG", "PEK", "PVG", "SIN", "TPE", "CAN", "SZX"],
+            "impact": "medium"
+        },
+        {
+            "name": "Mid-Autumn Festival 2026",
+            "start": "2026-09-25",
+            "end": "2026-09-27",
+            "location": "Asia-Pacific",
+            "iata_codes": ["HKG", "PEK", "PVG", "SIN", "TPE", "CAN", "SZX"],
+            "impact": "medium"
+        },
+        {
+            "name": "Vesak Day 2025",
+            "start": "2025-05-12",
+            "end": "2025-05-12",
+            "location": "Southeast Asia",
+            "iata_codes": ["SIN", "BKK", "KUL", "CGK"],
+            "impact": "medium"
+        },
+        {
+            "name": "Vesak Day 2026",
+            "start": "2026-05-24",
+            "end": "2026-05-24",
+            "location": "Southeast Asia",
+            "iata_codes": ["SIN", "BKK", "KUL", "CGK"],
+            "impact": "medium"
+        },
+        {
+            "name": "HKG Typhoon Season 2025",
+            "start": "2025-06-01",
+            "end": "2025-10-31",
+            "location": "South China / Hong Kong",
+            "iata_codes": ["HKG", "CAN", "SZX", "MFM", "TPE", "MNL"],
+            "impact": "high"
+        },
+        {
+            "name": "HKG Typhoon Season 2026",
+            "start": "2026-06-01",
+            "end": "2026-10-31",
+            "location": "South China / Hong Kong",
+            "iata_codes": ["HKG", "CAN", "SZX", "MFM", "TPE", "MNL"],
+            "impact": "high"
+        },
+        {
+            "name": "Expo 2025 Osaka",
+            "start": "2025-04-13",
+            "end": "2025-10-13",
+            "location": "Osaka",
+            "iata_codes": ["KIX", "ITM"],
+            "impact": "medium"
+        },
+        {
+            "name": "Christmas / New Year 2024-2025",
+            "start": "2024-12-20",
+            "end": "2025-01-05",
+            "location": "Global",
+            "iata_codes": [],
+            "impact": "high"
+        },
+        {
+            "name": "Christmas / New Year 2025-2026",
+            "start": "2025-12-20",
+            "end": "2026-01-05",
+            "location": "Global",
+            "iata_codes": [],
+            "impact": "high"
+        },
+        {
+            "name": "Summer Holiday Peak 2025",
+            "start": "2025-07-01",
+            "end": "2025-08-31",
+            "location": "Global",
+            "iata_codes": [],
+            "impact": "high"
+        },
+        {
+            "name": "Summer Holiday Peak 2026",
+            "start": "2026-07-01",
+            "end": "2026-08-31",
+            "location": "Global",
+            "iata_codes": [],
+            "impact": "high"
+        },
+        {
+            "name": "FIFA World Cup 2026",
+            "start": "2026-06-11",
+            "end": "2026-07-19",
+            "location": "USA/Canada/Mexico",
+            "iata_codes": ["JFK", "LAX"],
+            "impact": "high"
+        }
+    ]
+}
