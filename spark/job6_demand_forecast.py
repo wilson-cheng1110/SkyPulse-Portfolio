@@ -138,6 +138,7 @@ def train_demand_model(samples):
         device = 'cpu'
 
     model = xgb.XGBRegressor(
+        n_jobs=2,  # Bound local training CPU use; avoid machine-wide oversubscription.
         n_estimators=300,
         max_depth=5,
         learning_rate=0.05,
