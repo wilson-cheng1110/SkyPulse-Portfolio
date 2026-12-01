@@ -31,6 +31,8 @@ def _reset_caches(**overrides):
     jh._disruptions_cache = overrides.get("disruptions_cache", {})
     jh._carbon_data = overrides.get("carbon_data", {})
     jh._event_calendar = overrides.get("event_calendar", [])
+    import time
+    jh._cache_loaded_at = time.time()
     jh._gate_stats = overrides.get("gate_stats", None)
     jh._baggage_stats = overrides.get("baggage_stats", None)
     jh._gate_model = overrides.get("gate_model", None)

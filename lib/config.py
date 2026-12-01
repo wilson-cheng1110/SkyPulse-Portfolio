@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).parent.parent
-LOCAL_DATA_DIR = PROJECT_ROOT / 'local_data'
+LOCAL_DATA_DIR = Path(os.environ.get('SKYPULSE_DATA_DIR', str(PROJECT_ROOT / 'local_data')))
 DATA_DIR = PROJECT_ROOT / 'data'
 
 USE_AWS = os.environ.get('USE_AWS', 'false').lower() == 'true'

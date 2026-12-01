@@ -121,7 +121,9 @@ class TestCongestionHandler:
         from api.congestion_handler import lambda_handler
         resp = lambda_handler({}, None)
         body = json.loads(resp['body'])
-        assert isinstance(body, list)
+        assert isinstance(body, dict)
+        assert isinstance(body['airports'], list)
+        assert isinstance(body['flights'], list)
 
 
 class TestDemandHandler:

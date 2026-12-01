@@ -116,6 +116,8 @@ class TestDataConsistency:
         """All carbon routes should involve monitored airports."""
         from lib.config import get_monitored_airports
         airports = {a['iata'] for a in get_monitored_airports()}
+        if not (LOCAL_DATA / 'carbon.json').exists():
+            pytest.skip('Optional generated carbon artifact absent; run job7 first')
         carbon = json.loads((LOCAL_DATA / 'carbon.json').read_text())
         for route in carbon:
             parts = route.split('-')

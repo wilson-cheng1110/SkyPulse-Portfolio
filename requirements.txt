@@ -20,8 +20,11 @@ pyproj>=3.6.0
 # HTTP
 requests>=2.31.0
 
-# NOTAM parsing
-python-notam>=0.2.0
+# NOTAM classification uses the built-in keyword parser (no extra package).
+
+# Local server and test runner
+Flask>=3.0,<4
+pytest>=8,<10
 
 # GROQ LLM
 groq>=0.4.0

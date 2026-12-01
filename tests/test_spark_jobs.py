@@ -9,6 +9,10 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 os.environ['USE_AWS'] = 'false'
 
 LOCAL_DATA = Path(__file__).parent.parent / 'local_data'
+pytestmark = pytest.mark.skipif(
+    os.environ.get('SKYPULSE_ARTIFACT_TESTS') != '1',
+    reason='Artifact acceptance checks require generated datasets/models; set SKYPULSE_ARTIFACT_TESTS=1 after running jobs. These tests do not execute Spark.',
+)
 
 
 class TestJob5AircraftIntelligence:

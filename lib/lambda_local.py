@@ -8,9 +8,16 @@ Also serves frontend static files from frontend/
 """
 import sys
 import json
+import os
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
+
+# The local adapter is deliberately offline by default. --live opts into public APIs.
+DEMO = '--live' not in sys.argv
+if DEMO:
+    os.environ['USE_AWS'] = 'false'
+    os.environ['SKYPULSE_DATA_DIR'] = str(Path(__file__).parent.parent / 'local_data' / 'demo')
 
 from flask import Flask, request, jsonify, send_from_directory
 
@@ -20,7 +27,22 @@ from api import demand_handler, carbon_handler, auth_handler, replay_handler
 from api import disruption_handler
 from api import journey_handler
 
+if DEMO:
+    from lib import demo
+    from lib.config import LOCAL_DATA_DIR
+    demo.seed(LOCAL_DATA_DIR)
+    journey_handler._fetch_hkia = lambda date_str, arrival=False: demo.flights(arrival)
+    journey_handler._fetch_mtr = lambda: {'down': [], 'up': [], 'synthetic': True}
+    journey_handler._fetch_bus_eta = lambda *args: None
+    journey_handler._fetch_road_route = demo.road_route
+
 app = Flask(__name__, static_folder=str(Path(__file__).parent.parent / 'frontend'))
+
+
+@app.route('/api/status')
+def api_status():
+    return jsonify(mode='synthetic' if DEMO else 'live', authentication_required=not DEMO,
+                   provenance=demo.PROVENANCE if DEMO else 'External services; availability varies')
 
 
 def _invoke(handler, event):
@@ -29,9 +51,15 @@ def _invoke(handler, event):
     status = result.get('statusCode', 200)
     headers = result.get('headers', {})
     body = result.get('body', '{}')
+    if DEMO and handler is journey_handler:
+        payload = json.loads(body)
+        payload['data_mode'] = 'synthetic'
+        payload['provenance'] = demo.PROVENANCE
+        body = json.dumps(payload)
 
     response = app.make_response((body, status))
     response.headers['Content-Type'] = 'application/json'
+    response.headers['X-SkyPulse-Mode'] = 'synthetic' if DEMO else 'live'
     response.headers['Access-Control-Allow-Origin'] = '*'
     response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization'
     response.headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
@@ -118,6 +146,8 @@ def api_auth():
 
 @app.route('/api/admin/replay', methods=['POST', 'OPTIONS'])
 def api_replay():
+    if DEMO:
+        return jsonify(error='Replay is disabled in the offline synthetic demo'), 403
     if request.method == 'OPTIONS':
         resp = app.make_response('')
         resp.headers['Access-Control-Allow-Origin'] = '*'
@@ -138,8 +168,10 @@ def static_files(filename):
 
 
 if __name__ == '__main__':
-    print("SkyPulse Local Dev Server")
-    print("  API:      http://localhost:5000/api/summary")
-    print("  Frontend: http://localhost:5000/")
-    print()
-    app.run(debug=True, port=5000)
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--port', type=int, default=5000)
+    parser.add_argument('--live', action='store_true')
+    args = parser.parse_args()
+    print(f"SkyPulse {'synthetic demo' if DEMO else 'live adapter'}: http://127.0.0.1:{args.port}/")
+    app.run(host='127.0.0.1', debug=False, port=args.port)
