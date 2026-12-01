@@ -30,7 +30,17 @@ from api import journey_handler
 if DEMO:
     from lib import demo
     from lib.config import LOCAL_DATA_DIR
-    demo.seed(LOCAL_DATA_DIR)
+    sample = demo.seed(LOCAL_DATA_DIR)
+    # Store the same heuristic output that Journey uses; avoid unrelated fallback
+    # percentages between the flight API and the planner for one sample flight.
+    from datetime import datetime
+    for flight in demo.flights():
+        risk = journey_handler._compute_delay_risk(
+            flight, datetime.now(journey_handler.HKT).strftime('%Y-%m-%d'), False)
+        score = sample['live_scores'][flight['flight_no']]
+        score.update(delay_risk_pct=risk['delay_risk_pct'], risk_level=risk['risk_level'],
+                     delay_probabilities=risk['delay_probabilities'])
+    (LOCAL_DATA_DIR / 'live_scores.json').write_text(json.dumps(sample['live_scores']), encoding='utf-8')
     journey_handler._fetch_hkia = lambda date_str, arrival=False: demo.flights(arrival)
     journey_handler._fetch_mtr = lambda: {'down': [], 'up': [], 'synthetic': True}
     journey_handler._fetch_bus_eta = lambda *args: None

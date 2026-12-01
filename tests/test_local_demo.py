@@ -61,6 +61,8 @@ def test_departure_search_and_journey(demo_url):
     assert data['flight']['destination'] == 'NRT'
     assert len(data['timeline']) >= 6
     assert data['ground_transport']['options']
+    detail = read(demo_url, '/api/flight/SP101')
+    assert detail['delay']['delay_risk_pct'] == data['delay_risk']['delay_risk_pct']
 
 
 def test_arrival_journey(demo_url):

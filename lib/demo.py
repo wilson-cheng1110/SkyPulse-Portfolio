@@ -52,6 +52,7 @@ def seed(directory):
                        mechanical_delay_rate_pct=2, synthetic=True)})
     for name, value in outputs.items():
         (directory / f'{name}.json').write_text(json.dumps(value, indent=2), encoding='utf-8')
+    return outputs
 
 
 def road_route(origin_lat, origin_lon, dest_lat, dest_lon):
